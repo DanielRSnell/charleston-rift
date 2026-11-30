@@ -61,7 +61,7 @@ const btn = "inline-flex h-10 items-center justify-center gap-2 rounded-lg borde
         {past && <span class="inline-flex h-6 items-center rounded-full bg-muted px-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground">Ended</span>}
         {p.soldOut && !past && <span class="inline-flex h-6 items-center rounded-full bg-ticket/15 px-2.5 text-xs font-semibold whitespace-nowrap text-ticket">Sold out</span>}
       </div>
-      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{name}</h1>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl" style={`view-transition-name: pr-${premierSlug(p)}`}>{name}</h1>
       <p class="mt-2 text-lg text-muted-foreground">{place}</p>
 
       <dl class="mt-6 grid gap-4 border-t pt-6 sm:grid-cols-2">

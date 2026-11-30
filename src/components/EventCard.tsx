@@ -36,7 +36,7 @@ export function EventCard({ event: e, store, tz, isNew, showDate }: { event: RbE
         {/* Details */}
         <div className="min-w-0">
           <h3 className="text-base leading-snug font-semibold text-balance">
-            <a href={`/events/${e.id}/`} className="hover:text-primary hover:underline decoration-primary/40 underline-offset-4">
+            <a href={`/events/${e.id}/`} style={{ viewTransitionName: `ev-${e.id}` }} className="hover:text-primary hover:underline decoration-primary/40 underline-offset-4">
               {e.name}
             </a>
           </h3>

@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import { data } from "@/lib/data";
 import { BRAND } from "@/lib/brand";
 import Footer from "@/components/site/Footer.astro";
+import { ClientRouter, fade } from "astro:transitions";
 
 import { abs, breadcrumbLd, SITE_URL, websiteLd } from "@/lib/seo";
 import { ogCards, ogPath } from "@/lib/og-cards";
@@ -78,15 +79,25 @@ const nav = [
     <link rel="alternate" type="application/rss+xml" title={`${BRAND.name}: announcements`} href="/rss/announcements.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${BRAND.name}: ticket alerts`} href="/rss/tickets.xml" />
     <meta name="theme-color" content="#11141f" />
+    <ClientRouter />
     <script is:inline>
-      try {
-        const t = localStorage.getItem("charleston-rift:theme");
-        if (t === "light") document.documentElement.classList.remove("dark");
-      } catch {}
+      // The router swaps in the new page's <html class="dark">, so reapply a saved light theme after every swap.
+      (() => {
+        const apply = (doc) => {
+          try {
+            if (localStorage.getItem("charleston-rift:theme") === "light") doc.documentElement.classList.remove("dark");
+          } catch {}
+        };
+        apply(document);
+        if (!window.__rbTheme) {
+          window.__rbTheme = true;
+          document.addEventListener("astro:before-swap", (e) => apply(e.newDocument));
+        }
+      })();
     </script>
   </head>
   <body class="min-h-dvh" id="top">
-    <header class="sticky top-0 z-30 border-b bg-background/75 backdrop-blur-xl">
+    <header class="sticky top-0 z-30 border-b bg-background/75 backdrop-blur-xl" transition:name="site-header" transition:animate="none">
       <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
         <a href="/" class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
           <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
@@ -156,18 +167,21 @@ const nav = [
       </nav>
     </header>
 
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10" transition:animate={fade({ duration: "0.22s" })}>
       <slot />
     </main>
 
-    <Footer />
+    <div transition:name="site-footer" transition:animate="none"><Footer /></div>
 
     <script>
-      document.getElementById("theme")?.addEventListener("click", () => {
-        const dark = document.documentElement.classList.toggle("dark");
-        try {
-          localStorage.setItem("charleston-rift:theme", dark ? "dark" : "light");
-        } catch {}
+      // Runs after every navigation, since the router swaps in a fresh header.
+      document.addEventListener("astro:page-load", () => {
+        document.getElementById("theme")?.addEventListener("click", () => {
+          const dark = document.documentElement.classList.toggle("dark");
+          try {
+            localStorage.setItem("charleston-rift:theme", dark ? "dark" : "light");
+          } catch {}
+        });
       });
     </script>
   </body>

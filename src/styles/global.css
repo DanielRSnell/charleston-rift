@@ -238,3 +238,16 @@
   mask-image: linear-gradient(to bottom, transparent 0%, black 38%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 38%);
 }
+
+/* Page transitions (Astro ClientRouter): shared titles morph a little faster than the page fade. */
+::view-transition-group(*) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

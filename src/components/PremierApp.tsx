@@ -1,4 +1,4 @@
-import { premierHref } from "@/lib/seo";
+import { premierHref, premierSlug } from "@/lib/seo";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarClock, ExternalLink, Globe2, MapPin, Search, Ticket, Trophy, Users, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -249,7 +249,7 @@ export function PremierCard({ e, compact, inSchedule }: { e: PremierEvent; compa
             )}
           </div>
           <h3 className={cn("mt-2 text-lg leading-snug font-semibold", compact ? "truncate" : "text-balance")} title={e.name}>
-            <a href={premierHref(e)} className="hover:text-primary hover:underline decoration-primary/40 underline-offset-4">
+            <a href={premierHref(e)} style={{ viewTransitionName: `pr-${premierSlug(e)}` }} className="hover:text-primary hover:underline decoration-primary/40 underline-offset-4">
               {e.name}
             </a>
           </h3>

@@ -80,6 +80,8 @@ const groups = [
     }
   </div>
   <script>
+    document.addEventListener("astro:page-load", () => {
+    if (!document.querySelector("code[data-path]")) return;
     document.querySelectorAll<HTMLElement>("code[data-path]").forEach((c) => (c.textContent = location.origin + c.dataset.path));
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
       b.addEventListener("click", async () => {
@@ -89,5 +91,6 @@ const groups = [
         setTimeout(() => (b.textContent = t), 1200);
       }),
     );
+    });
   </script>
 </Layout>

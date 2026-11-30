@@ -33,7 +33,7 @@ const weekly = (storeId: string) => weeklySlots(events, storeId, meta.timezone);
               <StoreAvatar store={s} size={44} className="rounded-xl p-1.5" />
               <div class="min-w-0">
                 <h2 class="truncate font-semibold">
-                  <a href={`/stores/${s.slug}/`} class="after:absolute after:inset-0 group-hover:text-primary">{s.name}</a>
+                  <a href={`/stores/${s.slug}/`} style={`view-transition-name: st-${s.slug}`} class="after:absolute after:inset-0 group-hover:text-primary">{s.name}</a>
                 </h2>
                 <p class="text-sm text-muted-foreground">
                   {s.city}, {s.state}
