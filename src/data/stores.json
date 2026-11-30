@@ -1,7 +1,7 @@
 [
   {
     "id": "019fb060-9193-772a-98ae-64ded21b9fc9",
-    "slug": "labyrinth-s-end-llc",
+    "slug": "labyrinths-end",
     "name": "Labyrinth's End",
     "city": "Summerville",
     "state": "SC",
@@ -128,7 +128,7 @@
   },
   {
     "id": "01a141d1-d125-7d5c-8fd8-ac6c9a71ba61",
-    "slug": "green-dragon-inc",
+    "slug": "green-dragon",
     "name": "Green Dragon",
     "city": "Charleston",
     "state": "SC",
@@ -141,7 +141,7 @@
     "social": [],
     "email": "beowulfcarter@gmail.com",
     "phone": "+1(843)797-2052",
-    "favicon": "/favicons/green-dragon-inc.ico"
+    "favicon": "/favicons/green-dragon.ico"
   },
   {
     "id": "01a14439-9e6c-7dd1-9d1a-9216c4d3133c",

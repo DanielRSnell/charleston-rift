@@ -1,0 +1,152 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ScheduleApp from "@/components/ScheduleApp";
+import { StoreAvatar } from "@/components/StoreAvatar";
+import { data } from "@/lib/data";
+import { host, storeFeeds, weeklySlots } from "@/lib/stores";
+import { typeStyle } from "@/lib/ui";
+import type { RbStore } from "@/lib/core/types";
+
+export function getStaticPaths() {
+  return data.stores.map((store) => ({ params: { slug: store.slug }, props: { store } }));
+}
+
+const { store } = Astro.props as { store: RbStore };
+const { events, meta } = data;
+const upcoming = events.filter((e) => e.storeId === store.id && Date.parse(e.startsAt) > Date.now());
+const slots = weeklySlots(events, store.id, meta.timezone);
+const feeds = storeFeeds(store.slug);
+const counts = [...new Set(upcoming.map((e) => e.type))].map((t) => ({ t, n: upcoming.filter((e) => e.type === t).length }));
+const btn = "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap text-muted-foreground transition hover:bg-accent hover:text-foreground";
+---
+
+<Layout title={store.name} description={`Riftbound events at ${store.name} in ${store.city}, ${store.state}: Nexus Nights, Skirmishes, Pre-Rifts and more. Subscribe to the calendar.`}>
+  <a href="/stores/" class="text-sm text-muted-foreground hover:text-foreground">← All stores</a>
+
+  <section class="mt-5 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+    <div class="min-w-0 rounded-2xl border bg-card/70 p-5 sm:p-6">
+      <div class="flex items-start gap-4">
+        <StoreAvatar store={store} size={64} className="rounded-2xl p-2" />
+        <div class="min-w-0">
+          <h1 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{store.name}</h1>
+          <p class="mt-1 text-muted-foreground">{store.city}, {store.state}</p>
+        </div>
+      </div>
+
+      {
+        store.address && (
+          <a href={store.mapsUrl ?? "#"} target="_blank" rel="noopener" class="mt-5 inline-flex items-start gap-2 text-sm text-muted-foreground hover:text-foreground">
+            <svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            {store.address}
+          </a>
+        )
+      }
+
+      {
+        slots.length > 0 && (
+          <p class="mt-5 inline-flex items-start gap-2 rounded-lg border border-nexusnight/25 bg-nexusnight/10 px-3 py-2 text-sm leading-snug font-medium text-nexusnight">
+            <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-nexusnight" />
+            <span>
+              Weekly Nexus Night ·{" "}
+              {slots.map((sl, i) => (
+                <span class="whitespace-nowrap">
+                  {i > 0 && " & "}
+                  {sl}
+                </span>
+              ))}
+            </span>
+          </p>
+        )
+      }
+
+      <div class="mt-5 flex flex-wrap gap-1.5">
+        {
+          counts.map(({ t, n }) => (
+            <span class:list={["inline-flex h-6 items-center rounded-full border px-2.5 text-xs font-medium whitespace-nowrap", typeStyle(t).chip]}>
+              {n} {typeStyle(t).label}
+            </span>
+          ))
+        }
+        {counts.length === 0 && <span class="text-sm text-muted-foreground">No upcoming events listed right now.</span>}
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2 border-t pt-5">
+        {
+          store.website && (
+            <a href={store.website} target="_blank" rel="noopener" class={btn}>
+              {host(store.website)} ↗
+            </a>
+          )
+        }
+        {
+          store.social.map((l) => (
+            <a href={l} target="_blank" rel="noopener" class={btn}>
+              {host(l).split(".")[0]} ↗
+            </a>
+          ))
+        }
+        {
+          store.email && (
+            <a href={`mailto:${store.email}`} class={btn}>
+              Email
+            </a>
+          )
+        }
+        {
+          store.mapsUrl && (
+            <a href={store.mapsUrl} target="_blank" rel="noopener" class={btn}>
+              Directions ↗
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <aside class="min-w-0 rounded-2xl border bg-card/70 p-5 sm:p-6">
+      <h2 class="text-sm font-semibold">Subscribe to {store.name}</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Their Riftbound events in your calendar, updated automatically as they post new ones.</p>
+      <div class="mt-4 grid gap-2">
+        <a data-cal="google" data-path={feeds.ics} href={feeds.ics} target="_blank" rel="noopener" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold whitespace-nowrap text-primary-foreground transition hover:bg-primary/90">
+          Add to Google Calendar
+        </a>
+        <a data-cal="webcal" data-path={feeds.ics} href={feeds.ics} class={btn + " justify-center"}>Apple / Outlook calendar</a>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-copy={feeds.ics} class={btn + " justify-center"}>Copy iCal link</button>
+          <a href={feeds.rss} class={btn + " justify-center"}>RSS feed</a>
+        </div>
+      </div>
+      <code data-path={feeds.ics} class="mt-4 block truncate rounded-md bg-muted px-2.5 py-1.5 text-xs text-primary">{feeds.ics}</code>
+    </aside>
+  </section>
+
+  <section class="mt-10">
+    <ScheduleApp client:load events={events} stores={data.stores} premier={[]} meta={meta} region={`${store.name}`} lockStoreId={store.id} initialView="calendar" />
+  </section>
+
+  <script>
+    // Feed links need the live origin (works on any domain the site is deployed to).
+    const origin = location.origin;
+    const webcal = origin.replace(/^https?:/, "webcal:");
+    document.querySelectorAll<HTMLElement>("[data-path]").forEach((el) => {
+      const path = el.dataset.path!;
+      if (el instanceof HTMLAnchorElement && el.dataset.cal === "google") {
+        el.href = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal + path)}`;
+      } else if (el instanceof HTMLAnchorElement && el.dataset.cal === "webcal") {
+        el.href = webcal + path;
+      } else if (el.tagName === "CODE") {
+        el.textContent = origin + path;
+      }
+    });
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(origin + b.dataset.copy!);
+        const t = b.textContent;
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = t), 1200);
+      }),
+    );
+  </script>
+</Layout>

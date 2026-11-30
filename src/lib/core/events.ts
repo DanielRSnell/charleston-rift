@@ -33,7 +33,7 @@ const SOCIAL = /(facebook|fb)\.com|instagram\.com|discord\.(gg|com)|twitter\.com
 const FREE_MAIL = /^(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail|msn|comcast|att)\./i;
 
 export const slugify = (s: string) =>
-  s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  s.toLowerCase().normalize("NFKD").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const decodeEntities = (s: string) =>
   s
@@ -230,6 +230,8 @@ export async function scrapeEventPage(id: string): Promise<EventPage | null> {
 
 // ------------------------------------------------------------------ assemble
 
+const cleanName = (name: string) => name.trim().replace(/,?\s+(LLC|L\.L\.C\.|Inc\.?)$/i, "");
+
 // Rebuild the page-derived fields from a previously scraped event, so refreshes can skip known pages.
 function pageFromEvent(e: RbEvent): EventPage {
   return {
@@ -267,8 +269,8 @@ export function buildEventData(
       const prev = prevStores.get(storeId);
       s = {
         id: storeId,
-        slug: slugify(n.organizer.name),
-        name: n.organizer.name.trim().replace(/,?\s+(LLC|L\.L\.C\.|Inc\.?)$/i, ""),
+        slug: slugify(cleanName(n.organizer.name)),
+        name: cleanName(n.organizer.name),
         city: loc.city ?? null,
         state: loc.adminArea1 ?? null,
         address: page?.address || loc.formattedAddress || prev?.address || null,

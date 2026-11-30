@@ -10,6 +10,16 @@
     "ticket": false
   },
   {
+    "id": "@RiftboundReport:2125293799618335007",
+    "source": "@RiftboundReport",
+    "sourceUrl": "https://x.com/RiftboundReport",
+    "title": "Repost from @riftboundop: Calling our Riftbound Press and Creators! Media applications for #RBRMadrid and #RBRPhiladelphia are officially open until November 30, 12pm PT, so submit yours now!",
+    "text": "Apply for Regional Madrid: https://t.co/CItBSxajqX\nApply for Regional Philadelphia:  https://t.co/tFFqfUYioX",
+    "link": "https://x.com/riftboundop/status/2125293799618335007",
+    "publishedAt": "2026-11-24T18:21:42.000Z",
+    "ticket": false
+  },
+  {
     "id": "@RiftboundReport:2124940177894240496",
     "source": "@RiftboundReport",
     "sourceUrl": "https://x.com/RiftboundReport",
@@ -140,6 +150,26 @@
     "ticket": false
   },
   {
+    "id": "@RiftboundReport:2123121155716386852",
+    "source": "@RiftboundReport",
+    "sourceUrl": "https://x.com/RiftboundReport",
+    "title": "Repost from @riftboundop: Update on Convergence Fest Side Event Sales",
+    "text": "",
+    "link": "https://x.com/riftboundop/status/2123121155716386852",
+    "publishedAt": "2026-11-18T18:28:23.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundReport:2123101335746965598",
+    "source": "@RiftboundReport",
+    "sourceUrl": "https://x.com/RiftboundReport",
+    "title": "Repost from @RiotSherman: We’ve temporarily paused Side Event sales while we work to investigate ticketing issues affecting attendees with transferred tickets. We apologize for the inconvenience and truly appreciate your patience.",
+    "text": "",
+    "link": "https://x.com/RiotSherman/status/2123101335746965598",
+    "publishedAt": "2026-11-18T17:09:38.000Z",
+    "ticket": true
+  },
+  {
     "id": "@RiftboundOP:2123100597734031713",
     "source": "@RiftboundOP",
     "sourceUrl": "https://x.com/riftboundop",
@@ -180,6 +210,26 @@
     "ticket": true
   },
   {
+    "id": "@RiftboundReport:2122889583201591569",
+    "source": "@RiftboundReport",
+    "sourceUrl": "https://x.com/RiftboundReport",
+    "title": "Repost from @RiotSherman: Hey everyone, we’ve been reading the conversation around Convergence Fest side events, and we’re going to make some updates to bring TFT more in line with Riftbound, and Riftbound events closer to RC EU events.",
+    "text": "TFT ODE Prizing\nWe’re changing the prizing for TFT side events to be more in line with output of Riftbound ODEs. You can see the changes in the charts below. I’ve seen some comments about match time for TFT. I want to give a few clarifications - TFT ODEs will be more limited, opening up at noon on Saturday, to allow for enough PCs for the Round of 1024 of the TFT Vegas Open to run on Friday.\nRiftbound High OPL Side Events\nWe’re smoothing out the prizing for our Radiance 2v2 Team Challenge, and Regional Rebound to be less top heavy, resulting in overall more tickets to players. Additionally, we",
+    "link": "https://x.com/RiotSherman/status/2122889583201591569",
+    "publishedAt": "2026-11-18T03:08:12.000Z",
+    "ticket": true
+  },
+  {
+    "id": "@RiftboundReport:2122804393959379220",
+    "source": "@RiftboundReport",
+    "sourceUrl": "https://x.com/RiftboundReport",
+    "title": "Repost from @playriftbound: Riot Merch Store Drawing Updates:",
+    "text": "The first wave of Worlds & T1 Player Bundle drawing emails will begin going out tomorrow, 11/18, starting 8 AM PT.\nWe hoped to expedite reviews from 48 hours to 24 hours. However, we need a little more time on manual filtering + checks. Thanks for your patience while we work to get as many bundles as possible into players' hands.",
+    "link": "https://x.com/playriftbound/status/2122804393959379220",
+    "publishedAt": "2026-11-17T21:29:41.000Z",
+    "ticket": false
+  },
+  {
     "id": "Riftwatch:https://riftwatch.gg/news/riftbound-decks-unaffected-by-november-23-bans/",
     "source": "Riftwatch",
     "sourceUrl": "https://riftwatch.gg/news/",
@@ -197,6 +247,16 @@
     "text": "Set those reminders folks!\nRiftbound (@playriftbound)\n#ConvergenceFest attendees! Find everything you need to know about TFT and Riftbound Side Events–including how to sign up for casual competitive play, what’s happening and when, and what prizes are at stake at https://t.co/tYMryvdo1V\nPlan out your schedule before tickets drop tomorrow!\n— https://x.com/playriftbound/status/2122738278193365380",
     "link": "https://x.com/RiftboundReport/status/2122740395658416527",
     "publishedAt": "2026-11-17T17:15:23.000Z",
+    "ticket": true
+  },
+  {
+    "id": "@RiftboundReport:2122738278193365380",
+    "source": "@RiftboundReport",
+    "sourceUrl": "https://x.com/RiftboundReport",
+    "title": "Repost from @playriftbound: #ConvergenceFest attendees! Find everything you need to know about TFT and Riftbound Side Events–including how to sign up for casual competitive play, what’s happening and when, and what prizes are at stake at https://t.co/tYMryvdo1V",
+    "text": "Plan out your schedule before tickets drop tomorrow!",
+    "link": "https://x.com/playriftbound/status/2122738278193365380",
+    "publishedAt": "2026-11-17T17:06:58.000Z",
     "ticket": true
   },
   {
@@ -447,6 +507,76 @@
     "text": "CONGRATULATIONS @Evansrhim1! 🥳\nVideo",
     "link": "https://x.com/riftboundop/status/2119459243711684726",
     "publishedAt": "2026-11-08T15:57:16.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundOP:2119458197115150399",
+    "source": "@RiftboundOP",
+    "sourceUrl": "https://x.com/riftboundop",
+    "title": "HE HAS DONE IT!!! 🏆",
+    "text": "@Evansrhim1 IS YOUR CHAMPION! #RCEU\nVideo",
+    "link": "https://x.com/riftboundop/status/2119458197115150399",
+    "publishedAt": "2026-11-08T15:53:06.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundOP:2119454783920902350",
+    "source": "@RiftboundOP",
+    "sourceUrl": "https://x.com/riftboundop",
+    "title": "The crowd is LOCKED IN for the finals. 🔒",
+    "text": "",
+    "link": "https://x.com/riftboundop/status/2119454783920902350",
+    "publishedAt": "2026-11-08T15:39:32.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundOP:2119448460005105804",
+    "source": "@RiftboundOP",
+    "sourceUrl": "https://x.com/riftboundop",
+    "title": "One match away from becoming a LEGEND. 👊",
+    "text": "#RCEU | @Evansrhim1",
+    "link": "https://x.com/riftboundop/status/2119448460005105804",
+    "publishedAt": "2026-11-08T15:14:24.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundOP:2119439596442259792",
+    "source": "@RiftboundOP",
+    "sourceUrl": "https://x.com/riftboundop",
+    "title": "The Final walkouts always give chills 🥶",
+    "text": "Sonecon | @Evansrhim1 | #RCEU\nVideo",
+    "link": "https://x.com/riftboundop/status/2119439596442259792",
+    "publishedAt": "2026-11-08T14:39:11.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundOP:2119436256690250226",
+    "source": "@RiftboundOP",
+    "sourceUrl": "https://x.com/riftboundop",
+    "title": "THE FINALS IS HERE! 🏆",
+    "text": "Sonecon ⚔️ @Evansrhim1\nGET IN HERE: https://t.co/UfMBiaFXau",
+    "link": "https://x.com/riftboundop/status/2119436256690250226",
+    "publishedAt": "2026-11-08T14:25:55.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundOP:2119433361542279518",
+    "source": "@RiftboundOP",
+    "sourceUrl": "https://x.com/riftboundop",
+    "title": "This game means so much to its competitors. ♥️",
+    "text": "Congrats to Sonecon on making the finals! #RCEU",
+    "link": "https://x.com/riftboundop/status/2119433361542279518",
+    "publishedAt": "2026-11-08T14:14:25.000Z",
+    "ticket": false
+  },
+  {
+    "id": "@RiftboundOP:2119412326252359831",
+    "source": "@RiftboundOP",
+    "sourceUrl": "https://x.com/riftboundop",
+    "title": "Trifarian Captain leading the charge as @Evansrhim1 forces the GAME THREE! #RCEU",
+    "text": "Video",
+    "link": "https://x.com/riftboundop/status/2119412326252359831",
+    "publishedAt": "2026-11-08T12:50:50.000Z",
     "ticket": false
   },
   {

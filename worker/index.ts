@@ -86,7 +86,7 @@ export default {
     if (p === "/discord/interactions" && req.method === "POST") {
       return handleInteraction(req, env, await load(env), site);
     }
-    const isData = p.startsWith("/api/") || p.startsWith("/rss") || p.endsWith(".ics");
+    const isData = p.startsWith("/api/") || p.startsWith("/rss") || p.startsWith("/cal/") || p.endsWith(".ics");
     if (!isData) return env.ASSETS.fetch(req);
 
     const snap = await load(env);
@@ -125,6 +125,23 @@ export default {
         return ics(eventsIcs(upcoming, snap.stores));
       case "/premier.ics":
         return ics(premierIcs(premier));
+    }
+    // Per-store calendar and RSS: /cal/store/<slug>.ics, /rss/store/<slug>.xml
+    const sm = p.match(/^\/(cal|rss)\/store\/([a-z0-9-]+)\.(ics|xml)$/);
+    if (sm) {
+      const store = snap.stores.find((s) => s.slug === sm[2]);
+      if (!store) return new Response("Unknown store", { status: 404 });
+      const list = upcoming.filter((e) => e.storeId === store.id);
+      if (sm[1] === "cal") return ics(eventsIcs(list, snap.stores, `${store.name}: Riftbound events`));
+      return xml(
+        eventsRss(list, snap.stores, {
+          site: `${site}/stores/${store.slug}/`,
+          self: `${site}${p}`,
+          tz,
+          title: `${store.name}: Riftbound events`,
+          description: `New Riftbound events at ${store.name}, ${store.city}.`,
+        }),
+      );
     }
     const m = p.match(/^\/rss\/([a-z-]+)\.xml$/);
     if (m) {

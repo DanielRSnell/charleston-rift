@@ -16,6 +16,9 @@ interface Props {
   region: string;
   /** Rendered beside the list on wide screens (and above it on small ones). Passed from Astro as slot="sidebar". */
   sidebar?: React.ReactNode;
+  /** Store page mode: only this store's events, no premier or store filters, filters not remembered. */
+  lockStoreId?: string;
+  initialView?: View;
 }
 
 type View = "list" | "calendar";
@@ -50,7 +53,8 @@ export default function ScheduleApp(props: Props) {
   const [storeIds, setStoreIds] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [freeOnly, setFreeOnly] = useState(false);
-  const [view, setView] = useState<View>("list");
+  const [view, setView] = useState<View>(props.initialView ?? "list");
+  const persist = !props.lockStoreId;
   const [now, setNow] = useState(() => Date.now());
   // The sidebar sticks just under the sticky toolbar, so track the toolbar's height.
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -65,6 +69,7 @@ export default function ScheduleApp(props: Props) {
 
   // Restore per-viewer filters.
   useEffect(() => {
+    if (!persist) return;
     try {
       const s = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
       if (s.types) setTypes(s.types);
@@ -76,6 +81,7 @@ export default function ScheduleApp(props: Props) {
     } catch {}
   }, []);
   useEffect(() => {
+    if (!persist) return;
     try {
       localStorage.setItem(LS_KEY, JSON.stringify({ types, tiers, region, storeIds, view, freeOnly }));
     } catch {}
@@ -118,7 +124,10 @@ export default function ScheduleApp(props: Props) {
   const storeById = useMemo(() => new Map(stores.map((s) => [s.id, s])), [stores]);
   const today = dayKey(new Date(now).toISOString(), tz);
 
-  const upcoming = useMemo(() => events.filter((e) => Date.parse(e.startsAt) > now - 4 * 3600_000), [events, now]);
+  const upcoming = useMemo(
+    () => events.filter((e) => Date.parse(e.startsAt) > now - 4 * 3600_000 && (!props.lockStoreId || e.storeId === props.lockStoreId)),
+    [events, now, props.lockStoreId],
+  );
   const upcomingPremier = useMemo(() => premier.filter((p) => p.endDate >= today), [premier, today]);
   const inRegion = (p: PremierEvent) => region === "all" || (region === "us" ? !p.international : p.international);
 
@@ -215,6 +224,7 @@ export default function ScheduleApp(props: Props) {
         </FilterRow>
 
         {/* Premier events */}
+        {!props.lockStoreId && (
         <FilterRow label="Premier">
           <button
             onClick={() => setTiers(allTiersOn ? [] : allTiers)}
@@ -254,7 +264,9 @@ export default function ScheduleApp(props: Props) {
             ))}
           </div>
         </FilterRow>
+        )}
 
+        {!props.lockStoreId && (
         <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5 [mask-image:linear-gradient(to_right,black_calc(100%-48px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {stores.map((s) => {
             const on = storeIds.includes(s.id);
@@ -275,9 +287,10 @@ export default function ScheduleApp(props: Props) {
             );
           })}
         </div>
+        )}
       </div>
 
-      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className={cn("grid min-w-0 gap-8", props.sidebar && "xl:grid-cols-[minmax(0,1fr)_360px]")}>
       <div className="min-w-0 space-y-5">
       <div className="flex items-center gap-3 text-sm text-muted-foreground">
         <p className="min-w-0 truncate">
@@ -311,7 +324,7 @@ export default function ScheduleApp(props: Props) {
       ) : view === "list" ? (
         <ListView items={items} storeById={storeById} tz={tz} today={today} isNew={isNew} />
       ) : (
-        <CalendarView items={items} storeById={storeById} tz={tz} today={today} isNew={isNew} />
+        <CalendarView items={items} storeById={storeById} tz={tz} today={today} isNew={isNew} byType={!!props.lockStoreId} />
       )}
       </div>
       {props.sidebar && (
@@ -436,12 +449,15 @@ function CalendarView({
   tz,
   today,
   isNew,
+  byType,
 }: {
   items: Item[];
   storeById: Map<string, RbStore>;
   tz: string;
   today: string;
   isNew: (e: RbEvent) => boolean;
+  /** Label calendar chips with the event type instead of the store (store pages). */
+  byType?: boolean;
 }) {
   // Premier events span several days: put them on every day of their range.
   const byDay = useMemo(() => {
@@ -478,7 +494,8 @@ function CalendarView({
   const chipFor = (it: Item) => {
     if (it.kind === "local") {
       const s = typeStyle(it.e.type);
-      return { cls: s.chip, dot: s.dot, label: `${timeOf(it.e.startsAt, tz).replace(":00", "")} ${storeById.get(it.e.storeId)?.name.split(/\s/)[0] ?? ""}` };
+      const who = byType ? s.label : (storeById.get(it.e.storeId)?.name.split(/\s/)[0] ?? "");
+      return { cls: s.chip, dot: s.dot, label: `${timeOf(it.e.startsAt, tz).replace(":00", "")} ${who}` };
     }
     const s = TIER_STYLE[it.p.tier];
     return { cls: s.chip, dot: s.dot, label: `🏆 ${it.p.city.split(",")[0]}` };
