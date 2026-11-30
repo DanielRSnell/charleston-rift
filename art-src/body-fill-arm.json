@@ -1,0 +1,9 @@
+{
+ "image": "hero-v2.png",
+ "mask": "mask-arm.png",
+ "prompt": "Clean ink and alcohol-marker watercolor cartoon illustration, same style as the rest of the image. In the masked area there is no arm, no hand, no claw and nothing held: just the pale yellow stucco house wall and the gray cobblestone sidewalk behind, continuing the lines around it, and the worm's long curved ivory tusk continuing smoothly downward to its tip. No new objects, no text.",
+ "steps": 50,
+ "guidance": 30,
+ "output_format": "png",
+ "safety_tolerance": 2
+}

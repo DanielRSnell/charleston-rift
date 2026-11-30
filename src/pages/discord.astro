@@ -1,0 +1,104 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { DISCORD_INVITE } from "@/lib/brand";
+
+const commands = [
+  { cmd: "/next", args: "[type] [count]", what: "The next few store events. Filter to Nexus Night, Skirmish, Pre-Rift, Nexus Cup or Challenge." },
+  { cmd: "/week", args: "", what: "Every store event in the next 7 days, in one message." },
+  { cmd: "/premier", args: "[region]", what: "US, international or everywhere: upcoming Showdowns, Regionals, Championships and Continentals, with badge on-sale dates." },
+  { cmd: "/tickets", args: "", what: "The latest badge and ticket sale posts from @RiftboundOP and @RiftboundReport." },
+  { cmd: "/store", args: "<name>", what: "One store's upcoming events (store names autocomplete)." },
+  { cmd: "/subscribe", args: "[what]", what: "Admins: post updates in this channel. New events, ticket alerts, new premier events and a Monday roundup." },
+  { cmd: "/unsubscribe", args: "", what: "Admins: stop posting in this channel." },
+];
+const posts = [
+  { icon: "🗓️", title: "New events", body: "Posted within the hour when a store lists a Nexus Night, Skirmish, Pre-Rift or Nexus Cup." },
+  { icon: "🎟️", title: "Ticket alerts", body: "Badge sales, on-sale times and waitlists, within 5 minutes of the post." },
+  { icon: "🏆", title: "Premier events", body: "New Showdowns, Regionals and Championships as they are announced." },
+  { icon: "☀️", title: "Monday roundup", body: "Every Monday at 7 AM Eastern: the whole week around Charleston." },
+];
+---
+
+<Layout title="Discord bot" description="Charleston Rift for Discord: slash commands and automatic event and ticket alerts for your server.">
+  <div class="mx-auto max-w-4xl">
+    <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">For your server</p>
+        <h1 class="mt-2 text-4xl font-semibold tracking-tight">Charleston Rift on Discord</h1>
+        <div class="prose prose-rift mt-3 max-w-xl">
+          <p>
+            Add the bot to your store's or playgroup's server. Anyone can look up events with slash commands, and admins can pick a channel for new events,
+            ticket alerts and a Monday roundup. It uses the same live data as this site.
+          </p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {
+            DISCORD_INVITE ? (
+              <a
+                href={DISCORD_INVITE}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#5865F2] px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-[#4752c4]"
+              >
+                Add to Discord
+              </a>
+            ) : (
+              <span class="inline-flex h-10 items-center rounded-lg border border-dashed px-4 text-sm whitespace-nowrap text-muted-foreground">
+                Add to Discord: coming soon
+              </span>
+            )
+          }
+          <a href="/feeds" class="inline-flex h-10 items-center rounded-lg border px-4 text-sm whitespace-nowrap text-muted-foreground transition hover:bg-accent hover:text-foreground">
+            Prefer RSS or a webhook?
+          </a>
+        </div>
+      </div>
+      <figure class="art-frame relative mx-auto w-48 rotate-[2.5deg]">
+        <img src="/art/crier.webp" width="640" height="640" alt="A purple void serpent in a tricorn hat roars into a brass megaphone." class="aspect-square w-full rounded-lg object-cover" />
+        <figcaption class="mt-1 text-center font-hand text-sm text-stone-600">Now yelling in your server.</figcaption>
+      </figure>
+    </div>
+
+    <section class="mt-12">
+      <h2 class="mb-3 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">What it posts</h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {
+          posts.map((p) => (
+            <div class="rounded-xl border bg-card/70 p-4">
+              <p class="font-medium">
+                {p.icon} {p.title}
+              </p>
+              <p class="mt-1 text-sm text-muted-foreground">{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="mb-3 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">Commands</h2>
+      <div class="divide-y overflow-hidden rounded-xl border bg-card/70">
+        {
+          commands.map((c) => (
+            <div class="flex flex-col gap-1 p-4 sm:flex-row sm:items-baseline sm:gap-4">
+              <code class="shrink-0 text-sm font-semibold whitespace-nowrap text-primary sm:w-44">
+                {c.cmd} <span class="font-normal text-muted-foreground">{c.args}</span>
+              </code>
+              <p class="text-sm text-muted-foreground">{c.what}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="mb-3 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">No bot? Use a webhook</h2>
+      <div class="prose prose-rift max-w-none text-sm">
+        <p>
+          A server admin can make a channel webhook (Channel settings, Integrations, Webhooks) and send the URL to the site owner. That channel then gets every update
+          without adding the bot.
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>

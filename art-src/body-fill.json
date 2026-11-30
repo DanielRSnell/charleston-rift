@@ -1,0 +1,9 @@
+{
+ "image": "hero-v1.png",
+ "mask": "mask-cards.png",
+ "prompt": "Clean ink and alcohol-marker watercolor cartoon illustration, same style as the rest of the image. In the masked area: the cobblestone sidewalk curb and the bottom of a pale yellow stucco house wall behind, continuing the lines around it. The purple worm's small pale claw is open and empty, holding nothing. No playing cards, no paper, no new objects, no text.",
+ "steps": 50,
+ "guidance": 30,
+ "output_format": "png",
+ "safety_tolerance": 2
+}

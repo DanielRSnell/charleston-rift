@@ -1,0 +1,21 @@
+{
+  "location": {
+    "name": "Summerville, SC",
+    "latitude": 33.0185,
+    "longitude": -80.1756
+  },
+  "radiusMiles": 50,
+  "timezone": "America/New_York",
+  "types": [
+    "SUMMONER_SKIRMISH",
+    "PRE_RIFT",
+    "NEXUS_NIGHT",
+    "NEXUS_CUP",
+    "CHALLENGE_SERIES"
+  ],
+  "monthsAhead": 3,
+  "weeklyTypes": [
+    "NEXUS_NIGHT"
+  ],
+  "weeklyHorizonDays": 42
+}

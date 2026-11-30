@@ -1,0 +1,9 @@
+{
+ "input_image": "/home/broke/Projects/Personal/riftbound-art/art/baron-pit-marker-full-art-2x.png",
+ "input_image_2": "hero-kaiju-v1.png",
+ "width": 2400,
+ "height": 800,
+ "prompt": "A brand new illustration. Drawn in exactly the same hand-made art style as the reference images: clean dark ink outlines, flat alcohol-marker coloring with visible streaks, soft blotchy watercolor washes bleeding past the lines, cartoon proportions, funny and epic, looks drawn by hand on textured watercolor paper and scanned. A grand championship finals moment at night: a big wooden tournament stage with a long table and two little chairs, hanging banners and bunting with no writing, two crossing spotlight beams sweeping the violet night sky, confetti and streamers raining down, and a gigantic shiny golden trophy cup standing at the center front of the stage. Behind the stage the exact same purple monster as in the reference images erupts out of a huge cracked pit of swirling glowing purple goo: a colossal armored violet void serpent-worm with a crest of huge curved spikes, a wide armored head with glowing green eyes, small green gem spots and two enormous ivory tusks, NO arms, NO hands, NO legs. It is GIGANTIC, towering far above the stage and the spotlights, roaring triumphantly at the sky with its tongue out and purple goo splashing, the stage's back wall cracking and planks flying. In the foreground, wooden bleachers packed with tiny cute birds (pelicans, sparrows, seagulls) cheer wildly, flapping their wings; one small grumpy bird sits with folded wings. The birds hold nothing. Very wide panoramic banner, main subject slightly right of center, left side a bit calmer. No people, no text, no letters, no logos, no border, no frame, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

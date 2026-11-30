@@ -1,0 +1,88 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { data } from "@/lib/data";
+import { typeSlug } from "@/lib/core/feeds";
+import { typeStyle } from "@/lib/ui";
+
+const origin = Astro.site?.origin ?? "";
+const types = [...new Set(data.events.map((e) => e.type))];
+const groups = [
+  {
+    title: "RSS feeds",
+    items: [
+      { label: "All new events", path: "/rss.xml", note: "One item per event, newest listings first." },
+      ...types.map((t) => ({ label: `${typeStyle(t).label} events`, path: `/rss/${typeSlug(t)}.xml`, note: `Only ${typeStyle(t).label} events.` })),
+      { label: "Premier events", path: "/rss/premier.xml", note: "Showdowns, Regionals, Regional Championships, Continentals and Worlds, worldwide." },
+      { label: "Announcements", path: "/rss/announcements.xml", note: "@RiftboundOP, @RiftboundReport and Riftwatch." },
+      { label: "Ticket alerts", path: "/rss/tickets.xml", note: "Only posts about badges, tickets, on-sale times and waitlists." },
+    ],
+  },
+  {
+    title: "Calendar",
+    items: [
+      { label: "Local events (iCal)", path: "/events.ics", note: "Add this URL in Google Calendar, Apple Calendar or Outlook as a subscribed calendar." },
+      { label: "Premier events (iCal)", path: "/premier.ics", note: "All-day entries for every Showdown, Regional, Championship and Continental." },
+    ],
+  },
+  {
+    title: "JSON API",
+    items: [
+      { label: "Events", path: "/api/events.json", note: "Upcoming events with store, fee, seats and format." },
+      { label: "Stores", path: "/api/stores.json", note: "Stores with address, website, socials and favicon path." },
+      { label: "Premier events", path: "/api/premier.json", note: "Add ?region=us or ?region=intl to filter." },
+      { label: "Announcements", path: "/api/announcements.json", note: "Add ?tickets=1 for ticket posts only." },
+      { label: "Meta", path: "/api/meta.json", note: "Location, radius and last refresh times." },
+    ],
+  },
+];
+---
+
+<Layout title="Feeds & API">
+  <div class="mx-auto max-w-3xl">
+    <h1 class="text-3xl font-semibold tracking-tight">Feeds & API</h1>
+    <p class="mt-2 text-muted-foreground">
+      Everything on this site is available as RSS, a calendar subscription or JSON. Announcements refresh every 5 minutes and events every hour.
+      CORS is open, so the JSON works from any page or script.
+    </p>
+    {
+      groups.map((g) => (
+        <section class="mt-10">
+          <h2 class="mb-3 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">{g.title}</h2>
+          <div class="divide-y overflow-hidden rounded-xl border bg-card/70">
+            {g.items.map((i) => (
+              <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center">
+                <div class="min-w-0 flex-1">
+                  <p class="font-medium">{i.label}</p>
+                  <p class="text-sm text-muted-foreground">{i.note}</p>
+                  <code class="mt-1 block truncate text-xs text-primary" data-path={i.path}>{origin + i.path}</code>
+                </div>
+                <div class="flex gap-1.5">
+                  <button
+                    data-copy={i.path}
+                    class="inline-flex h-8 items-center rounded-lg border px-3 text-xs text-muted-foreground transition hover:bg-accent hover:text-foreground whitespace-nowrap"
+                  >
+                    Copy
+                  </button>
+                  <a href={i.path} class="inline-flex h-8 items-center rounded-lg border px-3 text-xs text-muted-foreground transition hover:bg-accent hover:text-foreground whitespace-nowrap">
+                    Open
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <script>
+    document.querySelectorAll<HTMLElement>("code[data-path]").forEach((c) => (c.textContent = location.origin + c.dataset.path));
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(location.origin + b.dataset.copy!);
+        const t = b.textContent;
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = t), 1200);
+      }),
+    );
+  </script>
+</Layout>

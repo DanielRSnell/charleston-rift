@@ -1,0 +1,47 @@
+[
+  {
+    "id": "skirmish-1",
+    "label": "Skirmish window 1",
+    "type": "SUMMONER_SKIRMISH",
+    "start": "2026-11-09",
+    "end": "2026-12-13",
+    "source": "playriftbound.com roadmap",
+    "set": "Radiance"
+  },
+  {
+    "id": "skirmish-2",
+    "label": "Skirmish window 2",
+    "type": "SUMMONER_SKIRMISH",
+    "start": "2026-12-14",
+    "end": "2027-01-17",
+    "source": "playriftbound.com roadmap",
+    "set": "Radiance \u00b7 final"
+  },
+  {
+    "id": "legacy-prerift",
+    "label": "Pre-Rift",
+    "type": "PRE_RIFT",
+    "start": "2027-01-22",
+    "end": "2027-01-28",
+    "source": "playriftbound.com roadmap",
+    "set": "Legacy"
+  },
+  {
+    "id": "legacy-launch",
+    "label": "Set launch",
+    "type": "RELEASE",
+    "start": "2027-01-29",
+    "end": "2027-01-29",
+    "source": "playriftbound.com roadmap",
+    "set": "Legacy"
+  },
+  {
+    "id": "legacy-nexus-cup",
+    "label": "Nexus Cup",
+    "type": "NEXUS_CUP",
+    "start": "2027-02-05",
+    "end": "2027-04-09",
+    "source": "Riftbound Report (not yet on playriftbound.com)",
+    "set": "Legacy"
+  }
+]

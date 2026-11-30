@@ -1,0 +1,2 @@
+cost: 19 credits
+saved hero-v1.png

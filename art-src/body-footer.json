@@ -1,0 +1,9 @@
+{
+ "input_image": "/home/broke/Projects/Personal/riftbound-art/art/baron-pit-marker-full-art-2x.png",
+ "input_image_2": "hero-v4.png",
+ "width": 2400,
+ "height": 704,
+ "prompt": "A brand new illustration. Drawn in exactly the same hand-made art style as the reference images: clean dark ink outlines, flat alcohol-marker coloring with visible streaks, soft blotchy watercolor washes, cute naive cartoon proportions, gently funny, looks drawn by hand on textured watercolor paper and scanned. Scene: Charleston, South Carolina harbor waterfront at late dusk, calm and cozy. A row of pastel colonial townhouses (pink, mint, butter yellow, powder blue) with warm lit windows along a stone seawall promenade, two palmetto trees, old iron street lamps glowing, a long white cable-stayed bridge far away on the right side across the water, a big pale crescent moon and a few stars in a deep indigo-to-violet watercolor sky. Calm harbor water in the foreground reflecting the lamps. On the promenade on the left, the same purple monster as in the reference images peeks sleepily out of a small round pit of glowing purple goo: armored violet carapace, curved spikes, ivory tusks, small glowing green eyes half closed, no arms. A brown pelican sleeps on a wooden dock post nearby, a tiny crab waves from the seawall. The whole top 40 percent of the image is mostly calm dark indigo sky with soft watercolor texture, fading darker toward the very top edge. Very wide panoramic banner. No text, no letters, no signs, no logos, no border, no frame, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

@@ -1,0 +1,22 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import AnnouncementsFeed from "@/components/AnnouncementsFeed";
+import { data } from "@/lib/data";
+---
+
+<Layout title="Announcements" description="Live Riftbound Organized Play announcements and ticket alerts.">
+  <div class="mx-auto max-w-3xl">
+    <figure class="art-frame relative float-right mb-4 ml-6 hidden w-40 rotate-[3deg] sm:block">
+      <img src="/art/crier.webp" width="1024" height="1024" alt="A purple void serpent in a tricorn hat roars into a brass megaphone, blasting tickets and envelopes." class="aspect-square w-full rounded-lg object-cover" />
+    </figure>
+    <h1 class="text-3xl font-semibold tracking-tight">Announcements</h1>
+    <p class="mt-2 text-muted-foreground">
+      Posts from @RiftboundOP, @RiftboundReport and Riftwatch, checked every 5 minutes. Posts about badges, tickets, on-sale times
+      and waitlists are flagged in red. Turn on the bell for a browser alert while this page is open, or subscribe to the{" "}
+      <a class="text-primary underline-offset-2 hover:underline" href="/rss/tickets.xml">ticket alerts RSS</a>.
+    </p>
+    <div class="clear-both mt-8">
+      <AnnouncementsFeed client:load announcements={data.announcements} updatedAt={data.meta.announcementsUpdatedAt} />
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,9 @@
+{
+ "input_image": "footer-v1.png",
+ "input_image_2": "hero-kaiju-v1.png",
+ "width": 2400,
+ "height": 704,
+ "prompt": "Edit the first image. Keep the exact same drawing style (ink outlines, alcohol-marker color, watercolor washes on paper), the same night sky, crescent moon, the row of pastel houses with lit windows, palmettos, street lamps, the stone seawall, the dock posts, the pelican, the crab and the white cable-stayed bridge, all in the same places. Remove the small purple monster and its little pit on the dock at the left; replace that spot with plain stone dock. Add the same purple monster from the second image, but GIGANTIC: a colossal armored violet void serpent-worm with a crest of huge curved spikes, a wide armored head with glowing green eyes, small green gem spots and two enormous ivory tusks, NO arms, rising up out of the harbor water in the middle-right of the scene between the houses and the bridge, its head and spiked body towering higher than the houses, roaring at the moon with water and purple goo streaming off it. The harbor water around it is turning a glowing violet purple, spreading in swirling rings and glowing ripples across the water, reflecting purple light on the seawall and the bridge. A few small boats bob in the purple waves. The top of the image stays dark indigo night sky. No text, no letters, no logos, no border, no frame, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

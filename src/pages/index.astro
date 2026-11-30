@@ -1,0 +1,141 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ScheduleApp from "@/components/ScheduleApp";
+import AnnouncementsFeed from "@/components/AnnouncementsFeed";
+import { data } from "@/lib/data";
+import { typeStyle } from "@/lib/ui";
+import { BRAND } from "@/lib/brand";
+import { PremierCard } from "@/components/PremierApp";
+import { upcomingPremier } from "@/lib/core/premier";
+
+const { events, stores, announcements, meta, windows } = data;
+const tz = meta.timezone;
+const now = Date.now();
+const upcoming = events.filter((e) => Date.parse(e.startsAt) > now);
+const next = upcoming[0];
+const nextStore = next && stores.find((s) => s.id === next.storeId);
+const today = new Date().toISOString().slice(0, 10);
+const activeWindows = windows.filter((w) => w.end >= today);
+const fmtDay = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const span = (w: { start: string; end: string }) => (w.start === w.end ? fmtDay(w.start) : `${fmtDay(w.start)} to ${fmtDay(w.end)}`);
+const premierNext = upcomingPremier(data.premier).slice(0, 3);
+---
+
+<Layout>
+  <section class="mb-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12">
+    <div class="min-w-0">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full border bg-card/60 px-3 py-1 text-xs text-muted-foreground">
+        <span class="size-1.5 rounded-full bg-prerift"></span>
+        <span class="whitespace-nowrap">Live from playriftbound.com<span class="hidden sm:inline"> · {BRAND.tagline}</span></span>
+      </p>
+      <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        Every Riftbound event in <span class="text-primary">{BRAND.city}</span>.
+      </h1>
+      <p class="mt-4 max-w-xl text-base text-muted-foreground">
+        Nexus Nights, Summoner Skirmishes, Pre-Rifts and Nexus Cups from {stores.length} stores across Charleston, Summerville, Goose Creek and beyond, with live ticket alerts and Organized Play news.
+      </p>
+
+      {
+        next && (
+          <a
+            href={next.url}
+            target="_blank"
+            rel="noopener"
+            class="group relative mt-6 block overflow-hidden rounded-2xl border bg-card/80 p-5 transition hover:border-primary/40"
+          >
+            <div class="absolute -top-16 -right-16 size-48 rounded-full bg-primary/10 blur-2xl transition group-hover:bg-primary/20" />
+            <p class="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">Next up</p>
+            <p class="mt-2 truncate text-xl font-semibold tracking-tight">{next.name}</p>
+            <p class="mt-1 truncate text-sm text-muted-foreground">
+              {new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(
+                new Date(next.startsAt),
+              )}
+              {" · "}
+              {nextStore?.name}
+            </p>
+            <div class="mt-4 flex items-center gap-2 text-xs whitespace-nowrap">
+              <span class:list={["inline-flex h-5 items-center rounded-full border px-2 font-medium", typeStyle(next.type).chip]}>{next.typeLabel}</span>
+              <span class="text-muted-foreground">
+                {next.registered}/{next.capacity ?? "?"} registered
+              </span>
+              <span class="ml-auto font-medium text-primary transition group-hover:translate-x-0.5">Register →</span>
+            </div>
+          </a>
+        )
+      }
+    </div>
+
+    <figure class="art-frame relative mx-auto w-full max-w-xl rotate-[1.25deg] lg:max-w-none">
+      <img
+        src="/art/hero.webp"
+        srcset="/art/hero-880.webp 880w, /art/hero.webp 1584w"
+        sizes="(min-width: 1024px) 640px, 100vw"
+        width="1584"
+        height="1184"
+        alt="A gigantic purple void serpent bursts out of a cracked purple pit on a pastel Charleston street, roaring above the rooftops while shutters and bricks fly and a pelican escapes with its fish."
+        class="aspect-[1584/1184] w-full rounded-xl object-cover"
+        fetchpriority="high"
+      />
+      <figcaption class="mt-2 px-1 text-center font-hand text-sm text-stone-600">Baron spawned on Rainbow Row. Nobody contested.</figcaption>
+    </figure>
+  </section>
+
+  {
+    activeWindows.length > 0 && (
+      <section class="mb-10">
+        <div class="scroll-thin -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:px-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
+          {activeWindows.map((w) => {
+            const s = typeStyle(w.type);
+            const live = w.start <= today && w.end >= today;
+            return (
+              <div class="relative w-[200px] shrink-0 snap-start overflow-hidden rounded-xl border bg-card/60 p-4 lg:w-auto" title={`Source: ${w.source}`}>
+                <span class:list={["absolute inset-x-0 top-0 h-0.5", s.bar]} />
+                <div class="flex items-center justify-between gap-2 text-[11px] font-medium tracking-wider whitespace-nowrap text-muted-foreground uppercase">
+                  <span class="inline-flex items-center gap-2">
+                    <span class:list={["size-1.5 rounded-full", s.dot]} />
+                    {w.set}
+                  </span>
+                  {live && <span class="rounded-full bg-prerift/15 px-1.5 py-0.5 text-[10px] text-prerift">Open</span>}
+                </div>
+                <p class="mt-2 truncate text-sm font-semibold">{w.label}</p>
+                <p class="mt-0.5 truncate text-xs text-muted-foreground tabular">{span(w)}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    premierNext.length > 0 && (
+      <section class="mb-10">
+        <div class="mb-3 flex items-center justify-between gap-4 whitespace-nowrap">
+          <h2 class="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">Next premier events</h2>
+          <a href="/premier" class="text-xs text-muted-foreground hover:text-foreground">
+            <span class="hidden sm:inline">All Showdowns, Regionals and Championships</span><span class="sm:hidden">View all</span> →
+          </a>
+        </div>
+        <div class="scroll-thin -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:px-0 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-3">
+          {premierNext.map((e, i) => (
+            <div class:list={["w-[85%] shrink-0 snap-start md:w-auto", i === 2 && "md:hidden xl:block"]}>
+              <PremierCard e={e} compact />
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <ScheduleApp client:load events={events} stores={stores} premier={upcomingPremier(data.premier)} meta={meta} region={BRAND.region}>
+    <AnnouncementsFeed
+      slot="sidebar"
+      client:idle
+      announcements={announcements.slice(0, 40)}
+      updatedAt={meta.announcementsUpdatedAt}
+      limit={25}
+      compact
+      moreHref="/announcements"
+    />
+  </ScheduleApp>
+</Layout>

@@ -1,0 +1,9 @@
+{
+ "image": "hero-v3.png",
+ "mask": "mask-sliver.png",
+ "prompt": "Clean ink and alcohol-marker watercolor cartoon illustration, same style as the rest of the image. In the masked area: only the gray cobblestone sidewalk and curb, continuing the stone lines around it. Nothing else, no tail, no line, no objects, no text.",
+ "steps": 50,
+ "guidance": 30,
+ "output_format": "png",
+ "safety_tolerance": 2
+}

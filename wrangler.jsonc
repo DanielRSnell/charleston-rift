@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "charleston-rift",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Live data paths go to the Worker first; everything else is served straight from the static build.
+    "run_worker_first": ["/api/*", "/rss.xml", "/rss/*", "/events.ics", "/premier.ics", "/discord/*"]
+  },
+  // No id: Cloudflare creates the KV namespace on the first deploy (automatic provisioning).
+  "kv_namespaces": [{ "binding": "RB" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Public site URL, used in Discord links and RSS. Secrets (TOPDECK_API_KEY, DISCORD_*) are set with `wrangler secret put`.
+  "vars": { "SITE_URL": "" },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,8 @@
+{
+ "input_image": "/home/broke/Projects/Personal/riftbound-art/art/baron-pit-marker-full-art-2x.png",
+ "width": 1584,
+ "height": 1184,
+ "prompt": "A brand new illustration. Drawn in exactly the same hand-made art style as the reference image: clean dark ink outlines, flat alcohol-marker coloring with visible streaks, soft blotchy watercolor washes bleeding past the lines, cute naive cartoon proportions with small dot eyes, gently funny, looks drawn by hand on textured watercolor paper and scanned. Use the reference only for the drawing style and palette feel, not its subject. Subject: a sunny Charleston, South Carolina street scene: a row of pastel colonial townhouses in pink, mint, butter yellow and powder blue with black wrought iron balconies and shutters, two palmetto trees, a cobblestone street. In the middle of the street a chubby, cute purple armored worm monster with a crest of curved spikes, many small glowing green eyes and two big ivory tusks pops out of a round glowing purple portal puddle in the cobblestones, tongue out, looking very pleased with itself,. A startled brown pelican on a hitching post drops a fish, two seagulls flap away in surprise, a small crab scuttles off. Soft watercolor sky in teal and pink. Wide landscape composition, main subject center-right, keep the bottom-left area calm and less detailed. No text, no letters, no signs with words, no logos, no border, no frame, no card layout, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

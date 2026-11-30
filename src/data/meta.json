@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-11-30T16:14:23.800Z",
+  "eventsUpdatedAt": "2026-11-30T16:14:23.800Z",
+  "announcementsUpdatedAt": "2026-11-30T16:14:23.800Z",
+  "premierUpdatedAt": "2026-11-30T16:14:23.800Z",
+  "location": {
+    "name": "Summerville, SC",
+    "latitude": 33.0185,
+    "longitude": -80.1756
+  },
+  "radiusMiles": 50,
+  "timezone": "America/New_York",
+  "types": [
+    "SUMMONER_SKIRMISH",
+    "PRE_RIFT",
+    "NEXUS_NIGHT",
+    "NEXUS_CUP",
+    "CHALLENGE_SERIES"
+  ]
+}

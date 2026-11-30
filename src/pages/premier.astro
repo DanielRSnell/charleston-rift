@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PremierApp from "@/components/PremierApp";
+import { data } from "@/lib/data";
+---
+
+<Layout title="Premier events" description="Riftbound Showdowns, Regionals, Regional Championships, Continentals and Worlds, in the US and worldwide.">
+  <div class="mb-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div>
+      <p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">High-level play</p>
+      <h1 class="mt-2 text-4xl font-semibold tracking-tight">Premier events</h1>
+      <div class="prose prose-rift mt-3 max-w-2xl">
+        <p>
+          Showdowns, Regionals and RQs, Regional Championships, Continentals and Worlds, in the US and around the world. Pulled from the
+          official roadmap, <a href="https://riftboundop.com" target="_blank" rel="noopener">riftboundop.com</a> and{" "}
+          <a href="https://topdeck.gg/riftbound" target="_blank" rel="noopener">TopDeck.gg</a>, since some organizers run events outside the
+          official software. Badge on-sale dates appear as soon as Riftbound Organized Play publishes them.
+        </p>
+      </div>
+    </div>
+    <div class="flex gap-2 text-xs">
+      <a href="/rss/premier.xml" class="inline-flex h-8 items-center rounded-lg border px-3 text-muted-foreground hover:bg-accent hover:text-foreground whitespace-nowrap">RSS</a>
+      <a href="/premier.ics" class="inline-flex h-8 items-center rounded-lg border px-3 text-muted-foreground hover:bg-accent hover:text-foreground whitespace-nowrap">Calendar</a>
+    </div>
+  </div>
+  <figure class="art-frame relative mb-10 -rotate-[0.4deg]">
+    <img
+      src="/art/premier.webp"
+      srcset="/art/premier-1200.webp 1200w, /art/premier.webp 2400w"
+      sizes="(min-width: 1280px) 1232px, 100vw"
+      width="2400"
+      height="800"
+      alt="A gigantic purple void serpent erupts from a glowing pit beside a championship stage with a giant golden trophy, while birds cheer from the bleachers."
+      class="aspect-[3/1] w-full rounded-xl object-cover"
+      loading="lazy"
+    />
+    <figcaption class="mt-2 px-1 text-center font-hand text-sm text-stone-600">Grand finals were going great until the objective spawned.</figcaption>
+  </figure>
+  <PremierApp client:load events={data.premier} updatedAt={data.meta.premierUpdatedAt ?? data.meta.generatedAt} />
+  <p class="mt-10 text-xs text-muted-foreground">
+    Some event data provided by <a class="underline underline-offset-2 hover:text-foreground" href="https://topdeck.gg" target="_blank" rel="noopener">TopDeck.gg</a>.
+  </p>
+</Layout>

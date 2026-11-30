@@ -1,0 +1,9 @@
+{
+ "input_image": "/home/broke/Projects/Personal/riftbound-art/art/baron-pit-marker-full-art-2x.png",
+ "input_image_2": "hero-v4.png",
+ "width": 1584,
+ "height": 1184,
+ "prompt": "A brand new illustration. Drawn in exactly the same hand-made art style as the reference images: clean dark ink outlines, flat alcohol-marker coloring with visible streaks, soft blotchy watercolor washes bleeding past the lines, cartoon proportions, funny and exciting, looks drawn by hand on textured watercolor paper and scanned. A funny giant-monster movie moment on a sunny Charleston, South Carolina street: the exact same purple monster as in the reference images, a colossal armored void serpent-worm with violet carapace plates, a crest of huge curved spikes, a wide armored head with glowing green eyes, small green gem spots along its body and two enormous curved ivory tusks, NO arms, NO hands, NO legs, bursts up out of a huge cracked round pit of swirling glowing purple goo in the middle of the cobblestone street. It is GIGANTIC: its head and spiked back rise far above the rooftops of the row of pastel colonial townhouses (pink, mint, butter yellow, powder blue) with black wrought iron balconies, so the houses look like toys beside it. It roars with its mouth open, tongue out and purple drool splashing, its body smashing through a corner of a balcony and roof: roof tiles, bricks, a shutter and a flower pot fly through the air, cobblestones crack and tilt around the pit. A palmetto tree bends away. A panicked brown pelican flies away still holding a fish, seagulls scatter, a tiny crab runs. Dramatic low angle looking up at the monster, teal and pink watercolor sky. Main subject center-right, keep the bottom-left area simpler. No people, no text, no letters, no signs with words, no logos, no border, no frame, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

@@ -1,0 +1,9 @@
+{
+ "input_image": "/home/broke/Projects/Personal/riftbound-art/art/baron-pit-marker-full-art-2x.png",
+ "input_image_2": "hero-v4.png",
+ "width": 2400,
+ "height": 800,
+ "prompt": "A brand new illustration. Drawn in exactly the same hand-made art style as the reference images: clean dark ink outlines, flat alcohol-marker coloring with visible streaks, soft blotchy watercolor washes, cute naive cartoon proportions, gently funny, looks drawn by hand on textured watercolor paper and scanned. The main character is the exact same purple monster as in both reference images: a colossal armored void serpent-worm with violet carapace plates, a crest of huge curved spikes along its back, a wide armored head with glowing green eyes, many small green gem spots along its body, two enormous curved ivory tusks and hooked mandibles, tongue out. It has NO arms, NO hands and NO legs: it is a worm that rises straight up out of a round pit of swirling glowing purple goo. Scene: the worm rises out of its purple pit in the middle of a small wooden tournament stage decorated with bunting flags and paper lanterns, looking very proud with happy tears in its eyes. A shiny golden trophy cup stands on the stage floor right next to the pit. Confetti falls everywhere. In the foreground a crowd of small cute cheering birds (a brown pelican, sparrows, a seagull) flap their wings and cheer; one small grumpy bird has its wings folded. The birds hold nothing. Watercolor background in violet, teal and gold. Very wide panoramic banner, main subject slightly right of center, left third calmer with soft watercolor wash. No text, no letters, no signs, no flags with writing, no logos, no border, no frame, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

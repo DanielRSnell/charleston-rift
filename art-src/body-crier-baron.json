@@ -1,0 +1,9 @@
+{
+ "input_image": "/home/broke/Projects/Personal/riftbound-art/art/baron-pit-marker-full-art-2x.png",
+ "input_image_2": "hero-kaiju-v1.png",
+ "width": 1024,
+ "height": 1024,
+ "prompt": "A brand new illustration. Drawn in exactly the same hand-made art style as the reference images: clean dark ink outlines, flat alcohol-marker coloring with visible streaks, soft blotchy watercolor washes, cartoon proportions, funny, looks drawn by hand on textured watercolor paper and scanned. The exact same purple monster as in the reference images: an armored violet void serpent-worm with a crest of curved spikes, a wide armored head with glowing green eyes, small green gem spots and two big curved ivory tusks, NO arms, NO hands, NO legs. It rises up out of a small round pit of swirling glowing purple goo, wearing a tiny old-fashioned town crier tricorn hat perched between its spikes, and roars excitedly into a big brass megaphone that stands propped on a wooden crate right in front of its mouth. Paper tickets and sealed envelopes blast out of the megaphone's bell and flutter through the air. Purple drool, tongue out. Simple soft watercolor wash background in pale teal and lavender that fades to plain paper at the edges. Centered character, square composition. No people, no text, no letters, no writing on the tickets, no logos, no border, no frame, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

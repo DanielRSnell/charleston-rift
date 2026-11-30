@@ -1,0 +1,8 @@
+{
+ "input_image": "/home/broke/Projects/Personal/riftbound-art/art/baron-pit-marker-full-art-2x.png",
+ "width": 2400,
+ "height": 800,
+ "prompt": "A brand new illustration. Drawn in exactly the same hand-made art style as the reference image: clean dark ink outlines, flat alcohol-marker coloring with visible streaks, soft blotchy watercolor washes bleeding past the lines, cute naive cartoon proportions with small dot eyes, gently funny, looks drawn by hand on textured watercolor paper and scanned. Use the reference only for the drawing style and palette feel, not its subject. Subject: a tiny wooden tournament stage with bunting flags and paper lanterns; a chubby, cute purple armored worm monster with a crest of curved spikes, small glowing green eyes and ivory tusks proudly holds up a shiny golden trophy cup with both tiny claws, happy tears; confetti flying; a crowd of small cheering birds (pelicans, sparrows, a seagull) in the foreground waving tiny flags without any writing; one small grumpy bird with folded wings. Watercolor background in violet, teal and gold. Very wide panoramic banner composition, main subject slightly right of center, left third calm with soft watercolor wash. No text, no letters, no signs with words, no logos, no border, no frame, no card layout, no watermark.",
+ "output_format": "png",
+ "safety_tolerance": 2
+}

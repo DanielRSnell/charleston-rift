@@ -1,0 +1,118 @@
+---
+import { data } from "@/lib/data";
+import { BRAND } from "@/lib/brand";
+
+const { meta, stores, events, premier } = data;
+const upcoming = events.filter((e) => Date.parse(e.startsAt) > Date.now()).length;
+const premierCount = premier.filter((p) => p.endDate >= new Date().toISOString().slice(0, 10)).length;
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: "Explore",
+    links: [
+      { href: "/", label: "Local schedule" },
+      { href: "/premier", label: "Premier events" },
+      { href: "/announcements", label: "Announcements" },
+      { href: "/stores", label: "Stores" },
+    ],
+  },
+  {
+    title: "Subscribe",
+    links: [
+      { href: "/rss.xml", label: "New events RSS" },
+      { href: "/rss/tickets.xml", label: "Ticket alerts RSS" },
+      { href: "/events.ics", label: "Local calendar (iCal)" },
+      { href: "/premier.ics", label: "Premier calendar (iCal)" },
+      { href: "/feeds", label: "All feeds & JSON API" },
+      { href: "/discord", label: "Discord bot" },
+    ],
+  },
+  {
+    title: "Sources",
+    links: [
+      { href: "https://playriftbound.com/en-US/events/", label: "playriftbound.com", external: true },
+      { href: "https://riftboundop.com", label: "riftboundop.com", external: true },
+      { href: "https://topdeck.gg/riftbound", label: "TopDeck.gg", external: true },
+      { href: "https://x.com/riftboundop", label: "@RiftboundOP", external: true },
+    ],
+  },
+];
+---
+
+<footer class="relative mt-24 overflow-hidden border-t bg-background">
+  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 pt-14 pb-6 sm:grid-cols-3 sm:px-6 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+    <div class="col-span-2 max-w-sm sm:col-span-3 lg:col-span-1">
+      <a href="/" class="inline-flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
+        <img src="/favicon.svg" alt="" width="36" height="36" class="size-9 rounded-lg" />
+        <span class="flex flex-col leading-none">
+          <span class="text-lg">{BRAND.name}</span>
+          <span class="mt-1 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">Riftbound · SC</span>
+        </span>
+      </a>
+      <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+        Every Nexus Night, Skirmish, Pre-Rift and Nexus Cup across {BRAND.region}, plus the big events worth the drive. Built by a local player who kept missing Pre-Rift sign-ups.
+      </p>
+      <p class="mt-3 font-hand text-lg text-primary">See you at the next Skirmish!</p>
+      <dl class="mt-6 grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-lg border bg-card/60 px-2 py-2.5">
+          <dt class="text-[10px] tracking-wider text-muted-foreground uppercase">Events</dt>
+          <dd class="mt-0.5 text-lg font-semibold tabular">{upcoming}</dd>
+        </div>
+        <div class="rounded-lg border bg-card/60 px-2 py-2.5">
+          <dt class="text-[10px] tracking-wider text-muted-foreground uppercase">Stores</dt>
+          <dd class="mt-0.5 text-lg font-semibold tabular">{stores.length}</dd>
+        </div>
+        <div class="rounded-lg border bg-card/60 px-2 py-2.5">
+          <dt class="text-[10px] tracking-wider text-muted-foreground uppercase">Premier</dt>
+          <dd class="mt-0.5 text-lg font-semibold tabular">{premierCount}</dd>
+        </div>
+      </dl>
+    </div>
+
+    {
+      columns.map((c) => (
+        <nav aria-label={c.title} class:list={[c.title === "Sources" && "col-span-2 sm:col-span-1"]}>
+          <h2 class="text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">{c.title}</h2>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            {c.links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  {...("external" in l && l.external ? { target: "_blank", rel: "noopener" } : {})}
+                  class="text-foreground/80 transition hover:text-primary"
+                >
+                  {l.label}
+                  {"external" in l && l.external && <span class="text-muted-foreground/60"> ↗</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+
+  <!-- Night harbor illustration: the top fades into the page background. -->
+  <div class="relative">
+    <img
+      src="/art/footer.webp"
+      srcset="/art/footer-1200.webp 1200w, /art/footer.webp 2400w"
+      sizes="100vw"
+      width="2400"
+      height="704"
+      alt="Charleston harbor at night: a gigantic purple void serpent erupts from the harbor beside the bridge, turning the water a glowing purple."
+      loading="lazy"
+      class="footer-art h-[200px] w-full object-cover object-[66%_55%] sm:h-auto sm:object-center"
+    />
+    <div class="bg-black sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-transparent sm:bg-gradient-to-t sm:from-black/80 sm:via-black/50 sm:to-transparent sm:pt-16">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-white/75 sm:flex-row sm:items-center sm:px-6 sm:pt-0 sm:pb-5">
+        <p>{`© ${year} ${BRAND.name}. Unofficial fan site, not affiliated with or endorsed by Riot Games.`}</p>
+        <p class="whitespace-nowrap sm:ml-auto">
+          {`Updated ${new Date(meta.generatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · `}
+          <a href="#top" class="font-medium text-white transition hover:text-primary">Back to top ↑</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

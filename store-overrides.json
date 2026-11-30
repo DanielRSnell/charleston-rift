@@ -1,0 +1,6 @@
+{
+  "_comment": "Manual store fixes keyed by store slug. Fields here replace what the scraper finds.",
+  "zenergy-gamers-summerville": { "website": null },
+  "zenergy-gamers-goose-creek": { "website": null },
+  "heroes-and-champions": { "website": null }
+}
