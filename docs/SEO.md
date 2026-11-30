@@ -62,10 +62,9 @@ include "riftbound nexus night near charleston, sc" and "near mt pleasant, sc".
 
 ## Needs doing at deploy
 
-- Set `SITE_URL` as a Cloudflare **build** variable. Without it there are no canonical URLs, absolute og:image URLs
-  or sitemap.
+- The site URL (`https://riftboundevents.com`) lives in `astro.config.mjs` and `wrangler.jsonc`.
 - Static pages only change on deploy. `.github/workflows/rebuild.yml` redeploys daily once the repo has
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets and a `SITE_URL` variable. Until then, events listed after
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Until then, events listed after
   the last deploy redirect from `/events/<id>/` to playriftbound.
 - Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 - Ask the stores to link their store page (best local signal we can get).

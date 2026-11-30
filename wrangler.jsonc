@@ -14,6 +14,6 @@
   "kv_namespaces": [{ "binding": "RB" }],
   "triggers": { "crons": ["*/5 * * * *"] },
   // Public site URL, used in Discord links and RSS. Secrets (TOPDECK_API_KEY, DISCORD_*) are set with `wrangler secret put`.
-  "vars": { "SITE_URL": "" },
+  "vars": { "SITE_URL": "https://riftboundevents.com" },
   "observability": { "enabled": true }
 }

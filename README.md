@@ -52,12 +52,11 @@ a browser and copy the new `sha256Hash` from the `/api/gql?operationName=Compete
    - Build command: `pnpm scrape && pnpm build` (refreshes data and favicons on every deploy; `pnpm build` alone also works)
    - Deploy command: `npx wrangler deploy`
 4. The `RB` KV namespace has no id in `wrangler.jsonc`, so Cloudflare creates it on the first deploy.
-5. Add `SITE_URL` (your public URL) as a **build** variable too: canonical URLs, Open Graph images and the sitemap need it.
+5. The public URL (`https://riftboundevents.com`) is set in `astro.config.mjs` and `wrangler.jsonc`. Change both if the domain changes.
 6. After the first deploy, under the Worker's **Settings > Variables and Secrets**:
-   - `SITE_URL` (variable): the public URL, e.g. `https://charleston-rift.<you>.workers.dev`
    - `TOPDECK_API_KEY` (secret, optional): enables TopDeck events. Also add it as a **build** variable so the build-time scrape uses it.
    - `DISCORD_APP_ID`, `DISCORD_PUBLIC_KEY`, `DISCORD_BOT_TOKEN` (secrets, optional): the Discord bot. Then run
-     `pnpm discord:register` locally and set the app's Interactions Endpoint URL to `<SITE_URL>/discord/interactions`.
+     `pnpm discord:register` locally and set the app's Interactions Endpoint URL to `https://riftboundevents.com/discord/interactions`.
    - `DISCORD_WEBHOOKS` (secret, optional): comma-separated webhook URLs that get every update.
 
 The cron trigger (every 5 minutes) is in `wrangler.jsonc` and is set up by the deploy.

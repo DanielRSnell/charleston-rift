@@ -1,6 +1,6 @@
 # Daily rebuild so new events get their own pages, Open Graph cards and sitemap entries.
 # The Worker cron keeps /api, RSS and calendars fresh in between; this refreshes the static pages.
-# Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID and the variable SITE_URL.
+# Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 # Optional secret TOPDECK_API_KEY. Without the Cloudflare secrets the job skips itself.
 name: Daily rebuild
 on:
@@ -14,7 +14,6 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      SITE_URL: ${{ vars.SITE_URL }}
       TOPDECK_API_KEY: ${{ secrets.TOPDECK_API_KEY }}
     steps:
       - name: Check secrets
