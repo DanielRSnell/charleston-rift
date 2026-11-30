@@ -4,7 +4,11 @@ import AnnouncementsFeed from "@/components/AnnouncementsFeed";
 import { data } from "@/lib/data";
 ---
 
-<Layout title="Announcements" description="Live Riftbound Organized Play announcements and ticket alerts.">
+<Layout
+  title="Riftbound Ticket & Badge Alerts, Organized Play News"
+  description="Live Riftbound Organized Play announcements, badge and ticket sale alerts for Showdowns, Regionals and Championships, updated every few minutes. Subscribe by RSS or browser notifications."
+  crumbs={[{ name: "Announcements", href: "/announcements/" }]}
+>
   <div class="mx-auto max-w-3xl">
     <figure class="art-frame relative float-right mb-4 ml-6 hidden w-40 rotate-[3deg] sm:block">
       <img src="/art/crier.webp" width="1024" height="1024" alt="A purple void serpent in a tricorn hat roars into a brass megaphone, blasting tickets and envelopes." class="aspect-square w-full rounded-lg object-cover" />

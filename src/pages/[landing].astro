@@ -1,0 +1,276 @@
+---
+// Keyword landing pages: one per local event type (/nexus-night/, /pre-rift/, ...) and one per premier tier
+// (/showdowns/, /regionals/, ...). See docs/SEO.md for the searches each one targets.
+import Layout from "@/layouts/Layout.astro";
+import ScheduleApp from "@/components/ScheduleApp";
+import { PremierCard } from "@/components/PremierApp";
+import { StoreAvatar } from "@/components/StoreAvatar";
+import { data } from "@/lib/data";
+import { BRAND } from "@/lib/brand";
+import { weeklySlots } from "@/lib/stores";
+import { typeStyle } from "@/lib/ui";
+import { TIER_LABELS } from "@/lib/core/premier";
+import { areaCities, eventLd, itemListLd, list, premierHref, premierLd, premierSlug, TIER_INFO, TIER_SLUGS, TYPE_INFO, TYPE_SLUGS } from "@/lib/seo";
+import { ogPath } from "@/lib/og-cards";
+import type { PremierTier } from "@/lib/core/types";
+
+type Props = { kind: "type"; type: string } | { kind: "tier"; tier: PremierTier };
+
+export function getStaticPaths() {
+  return [
+    ...Object.entries(TYPE_SLUGS).map(([type, landing]) => ({ params: { landing }, props: { kind: "type", type } })),
+    ...(Object.entries(TIER_SLUGS) as [PremierTier, string][])
+      .filter(([tier]) => data.premier.some((p) => p.tier === tier))
+      .map(([tier, landing]) => ({ params: { landing }, props: { kind: "tier", tier } })),
+  ];
+}
+
+const props = Astro.props as Props;
+const { landing } = Astro.params;
+const { events, stores, premier, meta } = data;
+const tz = meta.timezone;
+const now = Date.now();
+const today = new Date().toISOString().slice(0, 10);
+const cities = list(areaCities(stores, 4));
+const storeById = new Map(stores.map((s) => [s.id, s]));
+
+// ---- local type
+const info = props.kind === "type" ? TYPE_INFO[props.type]! : null;
+const typeEvents = props.kind === "type" ? events.filter((e) => e.type === props.type && Date.parse(e.startsAt) > now) : [];
+const typeStores = [...new Set(typeEvents.map((e) => e.storeId))].map((id) => storeById.get(id)!).filter(Boolean);
+const weekly =
+  props.kind === "type" && props.type === "NEXUS_NIGHT"
+    ? stores
+        .map((s) => ({ s, slots: weeklySlots(events, s.id, tz) }))
+        .filter((x) => x.slots.length)
+        .sort((a, b) => a.s.distanceMiles - b.s.distanceMiles)
+    : [];
+
+// ---- premier tier
+const tierInfo = props.kind === "tier" ? TIER_INFO[props.tier] : null;
+const tierAll = props.kind === "tier" ? premier.filter((p) => p.tier === props.tier) : [];
+const tierUp = tierAll.filter((p) => p.endDate >= today);
+const tierPast = tierAll.filter((p) => p.endDate < today).reverse();
+const usUp = tierUp.filter((p) => !p.international);
+const intlUp = tierUp.filter((p) => p.international);
+const year = new Date().getFullYear();
+
+const title =
+  props.kind === "type"
+    ? `${info!.keyword} near ${BRAND.city}, SC: Schedule & Stores`
+    : `${tierInfo!.title} ${year}-${String(year + 1).slice(2)}: Schedule, Dates & Badges`;
+const description =
+  props.kind === "type"
+    ? `Every upcoming Riftbound ${info!.label} in ${cities} and the ${BRAND.city} area, with dates, times, entry fees and open seats. ${info!.short}`
+    : `${tierInfo!.short} Every ${TIER_LABELS[props.kind === "tier" ? props.tier : "SHOWDOWN"]} on the calendar with dates, venues, organizers and badge on-sale dates, in the US and worldwide.`;
+const jsonLd =
+  props.kind === "type"
+    ? [
+        itemListLd(`Riftbound ${info!.label} events near ${BRAND.city}`, typeEvents.map((e) => `/events/${e.id}/`)),
+        ...typeEvents.slice(0, 20).map((e) => eventLd(e, storeById.get(e.storeId), `/events/${e.id}/`, ogPath(`events/${e.id}`))),
+      ]
+    : [itemListLd(tierInfo!.title, tierAll.map(premierHref)), ...tierUp.map((p) => premierLd(p, premierHref(p), ogPath(`premier/${premierSlug(p)}`)))];
+const crumbs =
+  props.kind === "type" ? [{ name: `${info!.label} near ${BRAND.city}`, href: `/${landing}/` }] : [{ name: "Premier events", href: "/premier/" }, { name: tierInfo!.title, href: `/${landing}/` }];
+const t = props.kind === "type" ? typeStyle(props.type) : null;
+const otherTypes = Object.entries(TYPE_SLUGS).filter(([ty]) => props.kind !== "type" || ty !== props.type);
+const otherTiers = (Object.entries(TIER_SLUGS) as [PremierTier, string][]).filter(([ti]) => (props.kind !== "tier" || ti !== props.tier) && premier.some((p) => p.tier === ti));
+---
+
+<Layout title={title} description={description} crumbs={crumbs} jsonLd={jsonLd}>
+  <nav class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-foreground">Schedule</a>
+    <span aria-hidden="true">/</span>
+    {props.kind === "tier" && <a href="/premier/" class="hover:text-foreground">Premier</a>}
+    {props.kind === "tier" && <span aria-hidden="true">/</span>}
+    <span class="text-foreground/80">{props.kind === "type" ? info!.label : TIER_LABELS[props.tier]}</span>
+  </nav>
+
+  <header class="mt-5 mb-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+    <div class="min-w-0">
+      {
+        props.kind === "type" ? (
+          <p class:list={["inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap", t!.chip]}>
+            <span class:list={["size-1.5 rounded-full", t!.dot]} />
+            {BRAND.city} area
+          </p>
+        ) : (
+          <p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">Premier events</p>
+        )
+      }
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        {props.kind === "type" ? <>Riftbound {info!.label} <span class="text-primary">near {BRAND.city}</span></> : tierInfo!.title}
+      </h1>
+      <div class="prose prose-rift mt-4 max-w-2xl">
+        {(props.kind === "type" ? info!.intro : tierInfo!.intro).map((p) => <p>{p}</p>)}
+      </div>
+      {
+        info && (
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {info.facts.map((f) => (
+              <li class="inline-flex h-7 items-center rounded-full border bg-card/60 px-3 text-xs font-medium whitespace-nowrap text-foreground/85">{f}</li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <aside class="min-w-0 rounded-2xl border bg-card/70 p-5">
+      {
+        props.kind === "type" ? (
+          <>
+            <h2 class="text-sm font-semibold">At a glance</h2>
+            <dl class="mt-3 grid grid-cols-2 gap-3">
+              <div class="rounded-xl border bg-background/40 p-3">
+                <dt class="text-xs text-muted-foreground">Upcoming</dt>
+                <dd class="mt-1 text-2xl font-semibold tabular">{typeEvents.length}</dd>
+              </div>
+              <div class="rounded-xl border bg-background/40 p-3">
+                <dt class="text-xs text-muted-foreground">Stores</dt>
+                <dd class="mt-1 text-2xl font-semibold tabular">{typeStores.length}</dd>
+              </div>
+            </dl>
+            {typeEvents[0] && (
+              <a href={`/events/${typeEvents[0].id}/`} class="mt-3 block rounded-xl border bg-background/40 p-3 transition hover:border-primary/40">
+                <p class="text-xs text-muted-foreground">Next up</p>
+                <p class="mt-1 truncate font-medium">{typeEvents[0].name}</p>
+                <p class="truncate text-sm text-muted-foreground">
+                  {new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(typeEvents[0].startsAt))}
+                  {" · "}
+                  {storeById.get(typeEvents[0].storeId)?.name}
+                </p>
+              </a>
+            )}
+          </>
+        ) : (
+          <>
+            <h2 class="text-sm font-semibold">At a glance</h2>
+            <dl class="mt-3 grid grid-cols-3 gap-3">
+              <div class="rounded-xl border bg-background/40 p-3">
+                <dt class="text-xs text-muted-foreground">Upcoming</dt>
+                <dd class="mt-1 text-2xl font-semibold tabular">{tierUp.length}</dd>
+              </div>
+              <div class="rounded-xl border bg-background/40 p-3">
+                <dt class="text-xs text-muted-foreground">In the US</dt>
+                <dd class="mt-1 text-2xl font-semibold tabular">{usUp.length}</dd>
+              </div>
+              <div class="rounded-xl border bg-background/40 p-3">
+                <dt class="text-xs text-muted-foreground">Worldwide</dt>
+                <dd class="mt-1 text-2xl font-semibold tabular">{intlUp.length}</dd>
+              </div>
+            </dl>
+            <div class="mt-3 flex gap-2 text-xs">
+              <a href="/rss/premier.xml" class="inline-flex h-8 flex-1 items-center justify-center rounded-lg border whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground">RSS</a>
+              <a href="/premier.ics" class="inline-flex h-8 flex-1 items-center justify-center rounded-lg border whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground">Calendar</a>
+            </div>
+          </>
+        )
+      }
+    </aside>
+  </header>
+
+  {
+    weekly.length > 0 && (
+      <section class="mb-12">
+        <h2 class="text-xl font-semibold tracking-tight">Weekly Nexus Nights by store</h2>
+        <p class="mt-1 text-sm text-muted-foreground">Each store's usual night, based on what they've listed for the next few weeks.</p>
+        <div class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {weekly.map(({ s, slots }) => (
+            <a href={`/stores/${s.slug}/`} class="flex min-w-0 items-center gap-3 rounded-xl border bg-card/70 p-3 transition hover:border-nexusnight/40 hover:bg-card">
+              <StoreAvatar store={s} size={40} className="rounded-lg p-1" />
+              <span class="min-w-0">
+                <span class="block truncate font-medium">{s.name}</span>
+                <span class="block truncate text-sm text-nexusnight">{slots.join(" & ")}</span>
+                <span class="block truncate text-xs text-muted-foreground">{s.city}, {s.state}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    props.kind === "type" && (
+      <section>
+        <h2 class="mb-4 text-xl font-semibold tracking-tight">Upcoming {info!.label} events</h2>
+        <ScheduleApp client:load events={events} stores={stores} premier={[]} meta={meta} region={`${info!.label} near ${BRAND.city}`} lockType={props.type} />
+      </section>
+    )
+  }
+
+  {
+    props.kind === "tier" && (
+      <>
+        {[
+          ["In the US", usUp],
+          ["Around the world", intlUp],
+        ].map(([label, xs]) =>
+          (xs as typeof tierUp).length ? (
+            <section class="mb-12">
+              <h2 class="mb-4 text-xl font-semibold tracking-tight">
+                Upcoming {TIER_LABELS[props.tier]}s · {label as string}
+              </h2>
+              <div class="grid gap-3">
+                {(xs as typeof tierUp).map((p) => (
+                  <PremierCard client:idle e={p} />
+                ))}
+              </div>
+            </section>
+          ) : null,
+        )}
+        {tierUp.length === 0 && <p class="mb-12 text-muted-foreground">Nothing announced right now. New dates show up here as soon as they're published.</p>}
+        {tierPast.length > 0 && (
+          <section class="mb-12">
+            <h2 class="mb-4 text-xl font-semibold tracking-tight">Recent {TIER_LABELS[props.tier]}s</h2>
+            <ul class="grid gap-2 sm:grid-cols-2">
+              {tierPast.map((p) => (
+                <li>
+                  <a href={premierHref(p)} class="flex items-center justify-between gap-3 rounded-xl border bg-card/60 px-4 py-3 text-sm transition hover:bg-card">
+                    <span class="min-w-0 truncate font-medium">{p.name}</span>
+                    <span class="shrink-0 text-muted-foreground tabular">{p.startDate}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </>
+    )
+  }
+
+  <section class="mt-14 grid gap-6 border-t pt-10 md:grid-cols-2">
+    <div>
+      <h2 class="text-sm font-semibold">Store events near {BRAND.city}</h2>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {
+          otherTypes.map(([ty, slug]) => (
+            <li>
+              <a href={`/${slug}/`} class:list={["inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap transition hover:bg-accent", typeStyle(ty).chip]}>
+                <span class:list={["size-1.5 rounded-full", typeStyle(ty).dot]} />
+                {TYPE_INFO[ty]!.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">Premier events</h2>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {
+          otherTiers.map(([ti, slug]) => (
+            <li>
+              <a href={`/${slug}/`} class="inline-flex h-8 items-center rounded-full border px-3 text-sm whitespace-nowrap text-muted-foreground transition hover:bg-accent hover:text-foreground">
+                {TIER_INFO[ti].title.replace(/^Riftbound /, "")}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/premier/" class="inline-flex h-8 items-center rounded-full border px-3 text-sm whitespace-nowrap text-muted-foreground transition hover:bg-accent hover:text-foreground">All premier events</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Layout>

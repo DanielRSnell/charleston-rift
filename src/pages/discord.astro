@@ -1,4 +1,5 @@
 ---
+import { BRAND } from "@/lib/brand";
 import Layout from "@/layouts/Layout.astro";
 import { DISCORD_INVITE } from "@/lib/brand";
 
@@ -19,7 +20,11 @@ const posts = [
 ];
 ---
 
-<Layout title="Discord bot" description="Charleston Rift for Discord: slash commands and automatic event and ticket alerts for your server.">
+<Layout
+  title="Riftbound Discord Bot: Event & Ticket Alerts"
+  description={`Add Riftbound event alerts to your Discord server: /next, /week, /premier and /tickets commands plus automatic posts for new events near ${BRAND.city}, premier events and badge sales.`}
+  crumbs={[{ name: "Discord bot", href: "/discord/" }]}
+>
   <div class="mx-auto max-w-4xl">
     <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
       <div>

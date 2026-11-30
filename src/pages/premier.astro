@@ -2,9 +2,17 @@
 import Layout from "@/layouts/Layout.astro";
 import PremierApp from "@/components/PremierApp";
 import { data } from "@/lib/data";
+import { itemListLd, premierHref, TIER_INFO, TIER_SLUGS } from "@/lib/seo";
+import type { PremierTier } from "@/lib/core/types";
+const tierLinks = (Object.entries(TIER_SLUGS) as [PremierTier, string][]).filter(([t]) => data.premier.some((p) => p.tier === t));
 ---
 
-<Layout title="Premier events" description="Riftbound Showdowns, Regionals, Regional Championships, Continentals and Worlds, in the US and worldwide.">
+<Layout
+  title="Riftbound Premier Events: Showdowns, Regionals (RQ) & Worlds"
+  description="Every Riftbound Showdown, Regional Qualifier (RQ), Regional Championship, Continental and Worlds, in the US and worldwide, with dates, venues and badge on-sale dates."
+  crumbs={[{ name: "Premier events", href: "/premier/" }]}
+  jsonLd={[itemListLd("Riftbound premier events", data.premier.map(premierHref))]}
+>
   <div class="mb-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
     <div>
       <p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">High-level play</p>
@@ -23,6 +31,15 @@ import { data } from "@/lib/data";
       <a href="/premier.ics" class="inline-flex h-8 items-center rounded-lg border px-3 text-muted-foreground hover:bg-accent hover:text-foreground whitespace-nowrap">Calendar</a>
     </div>
   </div>
+  <nav class="-mt-2 mb-8 flex flex-wrap gap-2" aria-label="Premier event types">
+    {
+      tierLinks.map(([t, slug]) => (
+        <a href={`/${slug}/`} class="inline-flex h-8 items-center rounded-full border px-3 text-sm whitespace-nowrap text-muted-foreground transition hover:bg-accent hover:text-foreground">
+          {TIER_INFO[t].title.replace(/^Riftbound /, "")}
+        </a>
+      ))
+    }
+  </nav>
   <figure class="art-frame relative mb-10 -rotate-[0.4deg]">
     <img
       src="/art/premier.webp"

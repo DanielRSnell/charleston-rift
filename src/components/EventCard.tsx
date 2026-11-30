@@ -7,7 +7,7 @@ import { StoreAvatar } from "./StoreAvatar";
 const iconBtn =
   "inline-flex size-9 items-center justify-center rounded-lg border text-muted-foreground transition hover:bg-accent hover:text-foreground whitespace-nowrap";
 
-export function EventCard({ event: e, store, tz, isNew }: { event: RbEvent; store?: RbStore; tz: string; isNew?: boolean }) {
+export function EventCard({ event: e, store, tz, isNew, showDate }: { event: RbEvent; store?: RbStore; tz: string; isNew?: boolean; showDate?: boolean }) {
   const t = typeStyle(e.type);
   const cap = e.capacity ?? 0;
   const pct = cap ? Math.min(100, Math.round((e.registered / cap) * 100)) : 0;
@@ -22,6 +22,11 @@ export function EventCard({ event: e, store, tz, isNew }: { event: RbEvent; stor
       <div className="grid gap-4 p-4 pl-5 sm:grid-cols-[72px_minmax(0,1fr)] lg:grid-cols-[72px_minmax(0,1fr)_220px] lg:items-center lg:gap-6">
         {/* Time */}
         <div className="flex items-baseline gap-1.5 sm:flex-col sm:items-start sm:gap-0">
+          {showDate && (
+            <span className="text-xs font-semibold tracking-wide whitespace-nowrap text-primary uppercase sm:mb-1">
+              {new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", day: "numeric" }).format(new Date(e.startsAt))}
+            </span>
+          )}
           <span className="text-2xl leading-none font-semibold tracking-tight tabular">{time}</span>
           <span className="text-xs font-medium text-muted-foreground">
             {ampm} {fmtZone(e.startsAt, tz)}
@@ -30,10 +35,20 @@ export function EventCard({ event: e, store, tz, isNew }: { event: RbEvent; stor
 
         {/* Details */}
         <div className="min-w-0">
-          <h3 className="text-base leading-snug font-semibold text-balance">{e.name}</h3>
+          <h3 className="text-base leading-snug font-semibold text-balance">
+            <a href={`/events/${e.id}/`} className="hover:text-primary hover:underline decoration-primary/40 underline-offset-4">
+              {e.name}
+            </a>
+          </h3>
           <div className="mt-1.5 flex min-w-0 items-center gap-2 text-sm">
             <StoreAvatar store={store} size={22} className="rounded-md p-0.5" />
-            <span className="truncate font-medium text-foreground/90">{store?.name ?? "Store"}</span>
+            {store ? (
+              <a href={`/stores/${store.slug}/`} className="truncate font-medium text-foreground/90 hover:text-foreground hover:underline underline-offset-4">
+                {store.name}
+              </a>
+            ) : (
+              <span className="truncate font-medium text-foreground/90">Store</span>
+            )}
             <span className="shrink-0 text-muted-foreground">· {e.city}</span>
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">

@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     // Live data paths go to the Worker first; everything else is served straight from the static build.
-    "run_worker_first": ["/api/*", "/rss.xml", "/rss/*", "/events.ics", "/premier.ics", "/cal/*", "/discord/*"]
+    "run_worker_first": ["/api/*", "/rss.xml", "/rss/*", "/events.ics", "/premier.ics", "/cal/*", "/discord/*", "/events/*", "/premier/*"]
   },
   // No id: Cloudflare creates the KV namespace on the first deploy (automatic provisioning).
   "kv_namespaces": [{ "binding": "RB" }],

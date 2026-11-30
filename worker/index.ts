@@ -86,6 +86,18 @@ export default {
     if (p === "/discord/interactions" && req.method === "POST") {
       return handleInteraction(req, env, await load(env), site);
     }
+    // Event and premier pages are built at deploy time. Events listed since then redirect to their source.
+    const ev = p.match(/^\/events\/(\d+)$/);
+    if (ev || p.startsWith("/premier/")) {
+      const res = await env.ASSETS.fetch(req);
+      if (res.status !== 404) return res;
+      if (ev) {
+        const e = (await load(env)).events.find((x) => x.id === ev[1]);
+        if (e) return Response.redirect(e.url, 302);
+      }
+      if (p.startsWith("/premier/")) return Response.redirect(new URL("/premier/", url).href, 302);
+      return res;
+    }
     const isData = p.startsWith("/api/") || p.startsWith("/rss") || p.startsWith("/cal/") || p.endsWith(".ics");
     if (!isData) return env.ASSETS.fetch(req);
 

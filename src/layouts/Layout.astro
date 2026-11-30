@@ -4,13 +4,37 @@ import { data } from "@/lib/data";
 import { BRAND } from "@/lib/brand";
 import Footer from "@/components/site/Footer.astro";
 
+import { abs, breadcrumbLd, SITE_URL, websiteLd } from "@/lib/seo";
+import { ogCards, ogPath } from "@/lib/og-cards";
+
 interface Props {
   title?: string;
   description?: string;
+  /** Open Graph card key from src/lib/og-cards.ts. Defaults to the page path. */
+  og?: string;
+  ogType?: "website" | "article" | "profile";
+  /** Extra JSON-LD objects for this page. */
+  jsonLd?: Record<string, unknown>[];
+  /** Breadcrumb trail after Home, for BreadcrumbList. */
+  crumbs?: { name: string; href: string }[];
+  noindex?: boolean;
 }
-const { title, description = `Riftbound Nexus Night, Summoner Skirmish, Pre-Rift and Nexus Cup events across ${BRAND.region}, plus live ticket and Organized Play announcements.` } = Astro.props;
-const pageTitle = title ? `${title} · ${BRAND.name}` : `${BRAND.name}: ${BRAND.tagline}`;
+const {
+  title,
+  description = `Riftbound Nexus Night, Summoner Skirmish, Pre-Rift and Nexus Cup events across ${BRAND.region}, plus live ticket and Organized Play announcements.`,
+  og,
+  ogType = "website",
+  jsonLd = [],
+  crumbs = [],
+  noindex = false,
+} = Astro.props;
+// Long, specific titles skip the brand suffix so Google shows the useful part.
+const pageTitle = title ? (title.length > 46 ? title : `${title} | ${BRAND.name}`) : `Riftbound Events in ${BRAND.city}, SC | ${BRAND.name}`;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const ogKey = og ?? (path === "/" ? "home" : path.slice(1));
+const ogImage = ogCards()[ogKey] ? ogPath(ogKey) : ogPath("home");
+const canonical = SITE_URL ? new URL(Astro.url.pathname, SITE_URL + "/").href : null;
+const ld = [...(path === "/" ? [websiteLd()] : []), ...(crumbs.length ? [breadcrumbLd([{ name: "Home", href: "/" }, ...crumbs])] : []), ...jsonLd];
 const nav = [
   { href: "/", label: "Schedule" },
   { href: "/premier", label: "Premier" },
@@ -28,6 +52,26 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={BRAND.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title ?? pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={abs(ogImage)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? pageTitle} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={abs(ogImage)} />
+    <meta name="geo.region" content="US-SC" />
+    <meta name="geo.placename" content={BRAND.city} />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, "\\u003c")} />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${BRAND.name}: new events`} href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${BRAND.name}: premier events`} href="/rss/premier.xml" />

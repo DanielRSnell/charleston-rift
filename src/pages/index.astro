@@ -7,6 +7,8 @@ import { typeStyle } from "@/lib/ui";
 import { BRAND } from "@/lib/brand";
 import { PremierCard } from "@/components/PremierApp";
 import { upcomingPremier } from "@/lib/core/premier";
+import { areaCities, eventLd, itemListLd, list } from "@/lib/seo";
+import { ogPath } from "@/lib/og-cards";
 
 const { events, stores, announcements, meta, windows } = data;
 const tz = meta.timezone;
@@ -19,9 +21,17 @@ const activeWindows = windows.filter((w) => w.end >= today);
 const fmtDay = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const span = (w: { start: string; end: string }) => (w.start === w.end ? fmtDay(w.start) : `${fmtDay(w.start)} to ${fmtDay(w.end)}`);
 const premierNext = upcomingPremier(data.premier).slice(0, 3);
+const cities = list(areaCities(stores, 5));
+const homeLd = [
+  itemListLd(`Upcoming Riftbound events near ${BRAND.city}`, upcoming.map((e) => `/events/${e.id}/`)),
+  ...upcoming.slice(0, 12).map((e) => eventLd(e, stores.find((s) => s.id === e.storeId), `/events/${e.id}/`, ogPath(`events/${e.id}`))),
+];
 ---
 
-<Layout>
+<Layout
+  description={`Every Riftbound event near ${BRAND.city}, SC: Nexus Night, Summoner Skirmish, Pre-Rift and Nexus Cup schedules for ${stores.length} stores in ${cities}, plus Showdowns, Regionals and live ticket alerts.`}
+  jsonLd={homeLd}
+>
   <section class="mb-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12">
     <div class="min-w-0">
       <p class="mb-3 inline-flex items-center gap-2 rounded-full border bg-card/60 px-3 py-1 text-xs text-muted-foreground">
@@ -38,9 +48,7 @@ const premierNext = upcomingPremier(data.premier).slice(0, 3);
       {
         next && (
           <a
-            href={next.url}
-            target="_blank"
-            rel="noopener"
+            href={`/events/${next.id}/`}
             class="group relative mt-6 block overflow-hidden rounded-2xl border bg-card/80 p-5 transition hover:border-primary/40"
           >
             <div class="absolute -top-16 -right-16 size-48 rounded-full bg-primary/10 blur-2xl transition group-hover:bg-primary/20" />

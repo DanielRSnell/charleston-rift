@@ -18,6 +18,8 @@ interface Props {
   sidebar?: React.ReactNode;
   /** Store page mode: only this store's events, no premier or store filters, filters not remembered. */
   lockStoreId?: string;
+  /** Event type page mode: only this type, no premier or type filters, filters not remembered. */
+  lockType?: string;
   initialView?: View;
 }
 
@@ -54,7 +56,8 @@ export default function ScheduleApp(props: Props) {
   const [query, setQuery] = useState("");
   const [freeOnly, setFreeOnly] = useState(false);
   const [view, setView] = useState<View>(props.initialView ?? "list");
-  const persist = !props.lockStoreId;
+  const persist = !props.lockStoreId && !props.lockType;
+  const locked = !!props.lockStoreId || !!props.lockType;
   const [now, setNow] = useState(() => Date.now());
   // The sidebar sticks just under the sticky toolbar, so track the toolbar's height.
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -125,8 +128,14 @@ export default function ScheduleApp(props: Props) {
   const today = dayKey(new Date(now).toISOString(), tz);
 
   const upcoming = useMemo(
-    () => events.filter((e) => Date.parse(e.startsAt) > now - 4 * 3600_000 && (!props.lockStoreId || e.storeId === props.lockStoreId)),
-    [events, now, props.lockStoreId],
+    () =>
+      events.filter(
+        (e) =>
+          Date.parse(e.startsAt) > now - 4 * 3600_000 &&
+          (!props.lockStoreId || e.storeId === props.lockStoreId) &&
+          (!props.lockType || e.type === props.lockType),
+      ),
+    [events, now, props.lockStoreId, props.lockType],
   );
   const upcomingPremier = useMemo(() => premier.filter((p) => p.endDate >= today), [premier, today]);
   const inRegion = (p: PremierEvent) => region === "all" || (region === "us" ? !p.international : p.international);
@@ -208,7 +217,7 @@ export default function ScheduleApp(props: Props) {
 
         {/* Store events */}
         <FilterRow label="Local">
-          {[...typeCounts.entries()].sort((a, b) => LOCAL_ORDER.indexOf(a[0]) - LOCAL_ORDER.indexOf(b[0])).map(([t, n]) => {
+          {!props.lockType && [...typeCounts.entries()].sort((a, b) => LOCAL_ORDER.indexOf(a[0]) - LOCAL_ORDER.indexOf(b[0])).map(([t, n]) => {
             const s = typeStyle(t);
             return (
               <button key={t} onClick={() => toggle(types, setTypes, t)} className={cn(chipBase, types.includes(t) ? s.chip : chipOff)}>
@@ -224,7 +233,7 @@ export default function ScheduleApp(props: Props) {
         </FilterRow>
 
         {/* Premier events */}
-        {!props.lockStoreId && (
+        {!locked && (
         <FilterRow label="Premier">
           <button
             onClick={() => setTiers(allTiersOn ? [] : allTiers)}

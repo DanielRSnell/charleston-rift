@@ -52,7 +52,8 @@ a browser and copy the new `sha256Hash` from the `/api/gql?operationName=Compete
    - Build command: `pnpm scrape && pnpm build` (refreshes data and favicons on every deploy; `pnpm build` alone also works)
    - Deploy command: `npx wrangler deploy`
 4. The `RB` KV namespace has no id in `wrangler.jsonc`, so Cloudflare creates it on the first deploy.
-5. After the first deploy, under the Worker's **Settings > Variables and Secrets**:
+5. Add `SITE_URL` (your public URL) as a **build** variable too: canonical URLs, Open Graph images and the sitemap need it.
+6. After the first deploy, under the Worker's **Settings > Variables and Secrets**:
    - `SITE_URL` (variable): the public URL, e.g. `https://charleston-rift.<you>.workers.dev`
    - `TOPDECK_API_KEY` (secret, optional): enables TopDeck events. Also add it as a **build** variable so the build-time scrape uses it.
    - `DISCORD_APP_ID`, `DISCORD_PUBLIC_KEY`, `DISCORD_BOT_TOKEN` (secrets, optional): the Discord bot. Then run
@@ -60,6 +61,13 @@ a browser and copy the new `sha256Hash` from the `/api/gql?operationName=Compete
    - `DISCORD_WEBHOOKS` (secret, optional): comma-separated webhook URLs that get every update.
 
 The cron trigger (every 5 minutes) is in `wrangler.jsonc` and is set up by the deploy.
+
+## SEO
+
+Every page has its own title, description, Open Graph card (generated at build into `/og/`), and JSON-LD. There are pages per
+event (`/events/<id>/`), per store, per event type (`/nexus-night/`, `/pre-rift/`, ...), per premier tier (`/showdowns/`,
+`/regionals/`, ...) and per premier event. Keyword research and the page plan are in `docs/SEO.md`.
+`.github/workflows/rebuild.yml` redeploys daily so new events get pages (needs Cloudflare secrets, see the file).
 
 ## Discord bot
 

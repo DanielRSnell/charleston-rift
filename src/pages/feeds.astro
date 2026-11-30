@@ -1,4 +1,5 @@
 ---
+import { BRAND } from "@/lib/brand";
 import Layout from "@/layouts/Layout.astro";
 import { data } from "@/lib/data";
 import { typeSlug } from "@/lib/core/feeds";
@@ -37,7 +38,11 @@ const groups = [
 ];
 ---
 
-<Layout title="Feeds & API">
+<Layout
+  title="Riftbound Event Calendar, RSS Feeds & API"
+  description={`Subscribe to Riftbound events near ${BRAND.city} in Google Calendar, Apple Calendar or Outlook, follow RSS feeds for new events and ticket alerts, or use the open JSON API.`}
+  crumbs={[{ name: "Feeds & API", href: "/feeds/" }]}
+>
   <div class="mx-auto max-w-3xl">
     <h1 class="text-3xl font-semibold tracking-tight">Feeds & API</h1>
     <p class="mt-2 text-muted-foreground">

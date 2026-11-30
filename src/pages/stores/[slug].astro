@@ -6,6 +6,8 @@ import { data } from "@/lib/data";
 import { host, storeFeeds, weeklySlots } from "@/lib/stores";
 import { typeStyle } from "@/lib/ui";
 import type { RbStore } from "@/lib/core/types";
+import { eventLd, storeLd } from "@/lib/seo";
+import { ogPath } from "@/lib/og-cards";
 
 export function getStaticPaths() {
   return data.stores.map((store) => ({ params: { slug: store.slug }, props: { store } }));
@@ -17,10 +19,15 @@ const upcoming = events.filter((e) => e.storeId === store.id && Date.parse(e.sta
 const slots = weeklySlots(events, store.id, meta.timezone);
 const feeds = storeFeeds(store.slug);
 const counts = [...new Set(upcoming.map((e) => e.type))].map((t) => ({ t, n: upcoming.filter((e) => e.type === t).length }));
+const page = `/stores/${store.slug}/`;
+const ld = storeLd(store, page, upcoming.slice(0, 15).map((e) => eventLd(e, store, `/events/${e.id}/`, ogPath(`events/${e.id}`))));
+const kinds = [...new Set(upcoming.map((e) => e.typeLabel))];
+const seoTitle = `${store.name}, ${store.city} SC: Riftbound ${slots.length ? "Nexus Night & Events" : "Events"}`;
+const seoDescription = `Riftbound at ${store.name} in ${store.city}, ${store.state}${slots.length ? `: Nexus Night ${slots.join(" and ")}` : ""}. ${upcoming.length} upcoming event${upcoming.length === 1 ? "" : "s"}${kinds.length ? ` (${kinds.join(", ")})` : ""}, with times, fees, directions and a calendar feed.`;
 const btn = "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap text-muted-foreground transition hover:bg-accent hover:text-foreground";
 ---
 
-<Layout title={store.name} description={`Riftbound events at ${store.name} in ${store.city}, ${store.state}: Nexus Nights, Skirmishes, Pre-Rifts and more. Subscribe to the calendar.`}>
+<Layout title={seoTitle} description={seoDescription} ogType="profile" crumbs={[{ name: "Stores", href: "/stores/" }, { name: store.name, href: page }]} jsonLd={[ld]}>
   <a href="/stores/" class="text-sm text-muted-foreground hover:text-foreground">← All stores</a>
 
   <section class="mt-5 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">

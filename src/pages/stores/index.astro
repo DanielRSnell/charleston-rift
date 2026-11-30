@@ -5,13 +5,19 @@ import { data } from "@/lib/data";
 import { typeStyle } from "@/lib/ui";
 import { BRAND } from "@/lib/brand";
 import { host, weeklySlots } from "@/lib/stores";
+import { areaCities, itemListLd, list } from "@/lib/seo";
 
 const { stores, events, meta } = data;
 const upcoming = events.filter((e) => Date.parse(e.startsAt) > Date.now());
 const weekly = (storeId: string) => weeklySlots(events, storeId, meta.timezone);
 ---
 
-<Layout title="Stores" description={`Riftbound stores across ${BRAND.region}.`}>
+<Layout
+  title={`Where to Play Riftbound near ${BRAND.city}, SC: Stores & Nexus Nights`}
+  description={`Every game store running Riftbound in ${list(areaCities(stores, 6))}: weekly Nexus Night times, upcoming events, directions and a calendar feed for each store.`}
+  crumbs={[{ name: "Stores", href: "/stores/" }]}
+  jsonLd={[itemListLd(`Riftbound stores near ${BRAND.city}`, stores.map((s) => `/stores/${s.slug}/`))]}
+>
   <h1 class="text-3xl font-semibold tracking-tight">Stores</h1>
   <p class="mt-2 text-muted-foreground">
     {stores.length} stores running Riftbound events across {BRAND.region}.
