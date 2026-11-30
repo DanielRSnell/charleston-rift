@@ -33,9 +33,10 @@ const btn = "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm w
         </div>
       </div>
 
+      <div class="mt-6 flex flex-col gap-4">
       {
         store.address && (
-          <a href={store.mapsUrl ?? "#"} target="_blank" rel="noopener" class="mt-5 inline-flex items-start gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <a href={store.mapsUrl ?? "#"} target="_blank" rel="noopener" class="inline-flex items-start gap-2 self-start text-sm text-muted-foreground hover:text-foreground">
             <svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
               <circle cx="12" cy="10" r="3" />
@@ -47,7 +48,7 @@ const btn = "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm w
 
       {
         slots.length > 0 && (
-          <p class="mt-5 inline-flex items-start gap-2 rounded-lg border border-nexusnight/25 bg-nexusnight/10 px-3 py-2 text-sm leading-snug font-medium text-nexusnight">
+          <p class="inline-flex items-start gap-2 self-start rounded-lg border border-nexusnight/25 bg-nexusnight/10 px-3 py-2 text-sm leading-snug font-medium text-nexusnight">
             <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-nexusnight" />
             <span>
               Weekly Nexus Night ·{" "}
@@ -62,7 +63,7 @@ const btn = "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm w
         )
       }
 
-      <div class="mt-5 flex flex-wrap gap-1.5">
+      <div class="flex flex-wrap gap-1.5">
         {
           counts.map(({ t, n }) => (
             <span class:list={["inline-flex h-6 items-center rounded-full border px-2.5 text-xs font-medium whitespace-nowrap", typeStyle(t).chip]}>
@@ -72,8 +73,9 @@ const btn = "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm w
         }
         {counts.length === 0 && <span class="text-sm text-muted-foreground">No upcoming events listed right now.</span>}
       </div>
+      </div>
 
-      <div class="mt-6 flex flex-wrap gap-2 border-t pt-5">
+      <div class="mt-6 flex flex-wrap gap-2 border-t pt-6">
         {
           store.website && (
             <a href={store.website} target="_blank" rel="noopener" class={btn}>
