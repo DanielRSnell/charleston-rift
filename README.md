@@ -4,6 +4,20 @@ Riftbound store events (Nexus Night, Summoner Skirmish, Pre-Rift, Nexus Cup, Cha
 plus live Organized Play announcements and ticket alerts. Astro + React + Tailwind (shadcn styling),
 deployed as a Cloudflare Worker with static assets.
 
+## Local setup (new machine)
+
+    git clone https://github.com/DanielRSnell/charleston-rift.git && cd charleston-rift
+    pnpm install                 # Node >= 22.23.4 (see package.json engines)
+    npx wrangler login           # needed for `pnpm deploy` and `wrangler dev`
+
+Secrets live in `.dev.vars` (git-ignored, read by `pnpm scrape` and `pnpm discord:register`).
+Copy it over from the old machine or recreate it with the keys listed under
+"Deploy on Cloudflare" below (`TOPDECK_API_KEY`, `DISCORD_*`). Everything works without it;
+TopDeck events and the Discord bot are just skipped.
+
+The full-size art PNGs in `art-src/` are not in git either. Only the web copies in `public/art/` are,
+so bring `art-src/*.png` over from a backup if you plan to re-export art.
+
 ## How data flows
 
 - `scripts/scrape.ts` pulls events from the playriftbound.com event finder API, scrapes each event page
